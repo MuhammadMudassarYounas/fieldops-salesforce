@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>HVAC</fullName>
+        <default>false</default>
+        <label>HVAC</label>
+    </customValue>
+    <customValue>
+        <fullName>Electrical</fullName>
+        <default>false</default>
+        <label>Electrical</label>
+    </customValue>
+    <customValue>
+        <fullName>Plumbing</fullName>
+        <default>false</default>
+        <label>Plumbing</label>
+    </customValue>
+    <customValue>
+        <fullName>Civil &amp; carpentry</fullName>
+        <default>false</default>
+        <label>Civil &amp; carpentry</label>
+    </customValue>
+    <customValue>
+        <fullName>Lift &amp; escalator</fullName>
+        <default>false</default>
+        <label>Lift &amp; escalator</label>
+    </customValue>
+    <customValue>
+        <fullName>Fire &amp; safety</fullName>
+        <default>false</default>
+        <label>Fire &amp; safety</label>
+    </customValue>
+    <customValue>
+        <fullName>Cleaning</fullName>
+        <default>false</default>
+        <label>Cleaning</label>
+    </customValue>
+    <customValue>
+        <fullName>Pest control</fullName>
+        <default>false</default>
+        <label>Pest control</label>
+    </customValue>
+    <customValue>
+        <fullName>General</fullName>
+        <default>false</default>
+        <label>General</label>
+    </customValue>
+    <description
+  >Maintenance categories for requests, work orders and vendor services. Source: FR-REQ-003, FR-VEN-002.</description>
+    <masterLabel>FO360 Service Categories</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

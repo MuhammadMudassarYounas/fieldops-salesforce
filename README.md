@@ -1,57 +1,106 @@
-# Salesforce DX Project
+# FieldOps 360 — Salesforce application
 
-Salesforce DX is a development approach that brings source-driven development, team collaboration, and continuous integration to the Salesforce Platform. Instead of working directly in an org through a web browser, you work with metadata as source files in a local DX project, track changes in version control, and deploy through automated processes.
+FieldOps 360 is a Salesforce field service and facility maintenance management platform: customers, properties, assets, maintenance requests, work orders, technicians, preventive maintenance, SLAs, vendors and expenses.
 
-This project template gets you started with the tools and structure you need to build Salesforce applications using source control, scratch orgs, and the Salesforce CLI.
+The business and technical documentation lives in a separate repository: [fieldops-documentation](https://github.com/MuhammadMudassarYounas/fieldops-documentation). Every component here traces to a requirement ID there (for example `FR-REQ-002`).
 
-## Prerequisites
+## Project rule
 
-Before you start, make sure you have:
+No feature is coded until its business requirement, user permissions, data model and acceptance criteria are documented.
 
-- **Salesforce CLI** - Download from [developer.salesforce.com/tools/salesforcecli](https://developer.salesforce.com/tools/salesforcecli). See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) for details.
-- **VS Code with Salesforce Extension Pack** - See [Installation Instructions](https://developer.salesforce.com/docs/platform/sfvscode-extensions/guide/install.html) for details. Includes the Agentforce Vibes extension.
-- **A development org** - Sign up for a free Developer Edition org [here](https://developer.salesforce.com/signup).
-- **Dev Hub enabled** (optional, required to create scratch orgs) - You can enable Dev Hub in your development org under Setup > Dev Hub. See [Provide Developers Access to Salesforce DX Tools](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_dx_tools.htm).
+## Structure
 
-## Project Structure
+| Path                                         | Contents                                                                    |
+| -------------------------------------------- | --------------------------------------------------------------------------- |
+| `force-app/main/default/applications`        | The FieldOps 360 Lightning app                                              |
+| `force-app/main/default/objects`             | Custom objects, fields, custom metadata types and platform events           |
+| `force-app/main/default/globalValueSets`     | Shared picklist values (priorities, categories, skills, regions, countries) |
+| `force-app/main/default/customMetadata`      | Configuration records (`FieldOps_Setting.Default`, service regions)         |
+| `force-app/main/default/classes`             | Apex classes and their tests                                                |
+| `force-app/main/default/triggers`            | One trigger per object; each only calls its handler                         |
+| `force-app/main/default/permissionsets`      | Capability permission sets (`FO360_*`)                                      |
+| `force-app/main/default/permissionsetgroups` | One permission set group per persona                                        |
+| `scripts/apex/post-deploy.apex`              | One-time setup after deploying to an org                                    |
 
-Your DX project follows this structure:
+## Foundation components
 
-- **`force-app/main/default/`** - Your metadata source files live in this default package directory. You can configure additional package directories in the `sfdx-project.json` file.
-- **`config/`** - Scratch org definitions and project settings
-- **`scripts/`** - Automation scripts for common tasks
-- **`sfdx-project.json`** - Project manifest that defines package directories, namespace, API version, and other project-level settings
+| Component                                                | Purpose                                                          | Requirement      |
+| -------------------------------------------------------- | ---------------------------------------------------------------- | ---------------- |
+| `TriggerHandler`                                         | Base class for every trigger handler, with bypass for data loads | NFR-004, NFR-005 |
+| `FieldOpsSettings` + `FieldOps_Setting__mdt`             | Configurable values with documented defaults                     | ADR-007          |
+| `Service_Region_Setting__mdt`                            | Business hours and time zone per service region                  | ADR-008          |
+| `FieldOpsLogger` + `Log_Event__e` + `Application_Log__c` | Error logging that survives rollbacks; also callable from Flows  | FR-GEN-061       |
+| `ApplicationLogPurgeJob`                                 | Deletes logs older than the retention period, daily at 02:00     | FR-GEN-061       |
 
-See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm).
+### Writing a trigger
 
-## Get Started
+```apex
+trigger WorkOrderTrigger on Work_Order__c(before insert, before update, after update) {
+  new WorkOrderTriggerHandler().run();
+}
 
-Ready to start developing? The [Get Started with Salesforce DX](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_get_started_dx.htm) guide walks you through your first project, from creating a scratch org to creating a simple Apex class or LWC to deploying your code to a sandbox.
+public with sharing class WorkOrderTriggerHandler extends TriggerHandler {
+  protected override void beforeInsert() {
+    // logic, bulk-safe: no SOQL or DML inside loops
+  }
+}
+```
 
-## Common Salesforce CLI Commands
+Bypass a handler during a data load: `TriggerHandler.bypass('WorkOrderTriggerHandler');`
 
-Here are common CLI commands that you'll use the most:
+### Logging
 
-- `sf org login web`: Authorize an org
-- `sf org open`: Open your org in a browser
-- `sf org create scratch`: Create a scratch org
-- `sf project deploy start`: Deploy metadata to your org
-- `sf project retrieve start`: Retrieve metadata from your org
-- `sf template generate <artifact>`: Scaffold new components, such as Apex classes and triggers, LWC components, Lightning apps, and more
-- `sf apex <command>`: Run Apex tests, run anonymous Apex blocks, and view logs
-- `sf data <command>`: Work with test data
-- `sf alias <command>`: Manage org aliases
-- `sf config <command>`: Configure CLI settings
+```apex
+try {
+  // ...
+} catch (Exception ex) {
+  FieldOpsLogger.error('WorkOrderService.close', ex, workOrder.Id);
+  throw ex;
+}
+```
 
-## Use Agentforce Vibes to Build Lightning Apps
+In Flows, add the **FieldOps 360: Write Log** action to fault paths.
 
-Transform your ideas into custom Lightning apps that extend CRM workflows directly in Lightning Experience. Through natural conversations with Agentforce Vibes, implement custom objects and fields, complex business logic, and dynamic UI components. See [Build a Lightning App Using Agentforce Vibes](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/lexapp-overview.html).
+## Access model
 
-## Additional Resources
+Users get exactly one permission set group for their persona. Capability permission sets are added to the groups as each module is delivered. See [User Roles & Permissions](https://github.com/MuhammadMudassarYounas/fieldops-documentation/tree/main/docs/permissions).
 
-- [Agentforce Vibes Developer Guide](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/einstein-overview.html)
-- [Salesforce CLI Installation Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/)
-- [Salesforce CLI Plugin Development Guide](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html)
-- [Salesforce VS Code Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
+| Group                        | Persona                     |
+| ---------------------------- | --------------------------- |
+| `FO360_System_Administrator` | UR-001 System Administrator |
+| `FO360_Operations_Manager`   | UR-002 Operations Manager   |
+| `FO360_Service_Coordinator`  | UR-003 Service Coordinator  |
+| `FO360_Field_Technician`     | UR-004 Field Technician     |
+| `FO360_Vendor_Manager`       | UR-006 Vendor Manager       |
+| `FO360_Finance_Manager`      | UR-007 Finance Manager      |
+
+## Local development
+
+Requirements: Salesforce CLI, Node.js 20+, and Java 11+ (used by Prettier to format Apex).
+
+```bash
+npm ci                    # install tools
+npm run prettier:verify   # formatting check (same as CI)
+npm run lint              # ESLint for Lightning components
+npm test                  # Lightning component Jest tests
+
+# Check-only deploy with all Apex tests (same as CI)
+sf project deploy validate --source-dir force-app --target-org fieldops --test-level RunLocalTests
+
+# Deploy, then run the one-time setup
+sf project deploy start --source-dir force-app --target-org fieldops
+sf apex run --file scripts/apex/post-deploy.apex --target-org fieldops
+```
+
+## Contributing
+
+All changes reach `main` through a pull request. Each pull request must pass:
+
+| Check                                         | Verifies                                                        |
+| --------------------------------------------- | --------------------------------------------------------------- |
+| Static checks (Prettier, ESLint, LWC Jest)    | Formatting, JavaScript lint, Lightning component tests          |
+| Apex code analysis                            | No Critical or High findings from Salesforce Code Analyzer      |
+| Validate deploy and Apex tests (fieldops org) | Check-only deploy succeeds, all Apex tests pass, coverage ≥ 75% |
+| PR title format                               | Conventional Commits, e.g. `feat(req): add request approval`    |
+
+Pull request descriptions list the requirement IDs they implement and the result of each acceptance criterion.

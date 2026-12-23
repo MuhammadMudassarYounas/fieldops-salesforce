@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+  >UR-002 Operations Manager (also used by the Business Owner, ST-001). Assign this one group per user; capability permission sets are added as modules are delivered. Source: FO360-SEC-001 personas.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>FO360 Operations Manager</label>
+    <permissionSets>FO360_Base</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

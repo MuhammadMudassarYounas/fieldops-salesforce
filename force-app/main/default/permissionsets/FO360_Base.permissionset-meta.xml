@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <applicationVisibilities>
+        <application>FieldOps_360</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <classAccesses>
+        <apexClass>FieldOpsLogger</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description
+  >FieldOps 360 base access for every user: the FieldOps 360 app and logging from Flows. Module read access is added per module. Source: FO360-SEC-001 personas.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>FO360 Base</label>
+</PermissionSet>

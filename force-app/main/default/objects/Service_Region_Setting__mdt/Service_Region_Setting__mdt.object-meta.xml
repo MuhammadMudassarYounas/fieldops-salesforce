@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+  >Business hours, time zone and country per service region. One record per FO360 Service Regions value. Source: ADR-008, FR-GEN-052.</description>
+    <label>Service Region Setting</label>
+    <pluralLabel>Service Region Settings</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>
