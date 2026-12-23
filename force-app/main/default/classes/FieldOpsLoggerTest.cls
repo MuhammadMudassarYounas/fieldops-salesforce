@@ -130,11 +130,7 @@ private class FieldOpsLoggerTest {
   static void longTextIsTruncatedToFieldLength() {
     String longSource = 'S'.repeat(300);
     Log_Event__e event = FieldOpsLogger.buildEvent(
-      'Error',
-      longSource,
-      'M',
-      null,
-      null
+      new FieldOpsLogger.Entry('Error', longSource, 'M')
     );
     Assert.areEqual(
       255,
@@ -148,12 +144,7 @@ private class FieldOpsLoggerTest {
     Assert.isNull(LogEventTriggerHandler.toUserId('not-an-id'), 'Invalid ID');
     Assert.isNull(LogEventTriggerHandler.toUserId(''), 'Blank');
     Assert.isNull(
-      LogEventTriggerHandler.toUserId(
-        String.valueOf(
-          Application_Log__c.SObjectType.getDescribe().getKeyPrefix() +
-          '000000000000AAA'
-        )
-      ),
+      LogEventTriggerHandler.toUserId(UserInfo.getOrganizationId()),
       'An ID of another object type'
     );
     Assert.areEqual(
@@ -168,7 +159,9 @@ private class FieldOpsLoggerTest {
     List<Log_Event__e> events = new List<Log_Event__e>();
     for (Integer i = 0; i < 200; i++) {
       events.add(
-        FieldOpsLogger.buildEvent('Info', 'Bulk ' + i, 'Message', null, null)
+        FieldOpsLogger.buildEvent(
+          new FieldOpsLogger.Entry('Info', 'Bulk ' + i, 'Message')
+        )
       );
     }
     Test.startTest();

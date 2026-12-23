@@ -27,27 +27,56 @@ public inherited sharing class FieldOpsLogger {
   /** Logs an exception about a specific record. */
   public static void error(String source, Exception ex, Id recordId) {
     publish(
-      SEVERITY_ERROR,
-      source,
-      ex.getTypeName() + ': ' + ex.getMessage(),
-      ex.getStackTraceString(),
-      recordId
+      new Entry(
+          SEVERITY_ERROR,
+          source,
+          ex.getTypeName() + ': ' + ex.getMessage()
+        )
+        .withStackTrace(ex.getStackTraceString())
+        .forRecord(recordId)
     );
   }
 
   /** Logs an error message. */
   public static void error(String source, String message, Id recordId) {
-    publish(SEVERITY_ERROR, source, message, null, recordId);
+    publish(new Entry(SEVERITY_ERROR, source, message).forRecord(recordId));
   }
 
   /** Logs a warning: something unexpected that did not stop the process. */
   public static void warn(String source, String message, Id recordId) {
-    publish(SEVERITY_WARNING, source, message, null, recordId);
+    publish(new Entry(SEVERITY_WARNING, source, message).forRecord(recordId));
   }
 
   /** Logs information, for example the result of a scheduled job. */
   public static void info(String source, String message, Id recordId) {
-    publish(SEVERITY_INFO, source, message, null, recordId);
+    publish(new Entry(SEVERITY_INFO, source, message).forRecord(recordId));
+  }
+
+  /** One log entry before it is published. */
+  @TestVisible
+  private class Entry {
+    private final String severity;
+    private final String source;
+    private final String message;
+    private String stackTrace;
+    private Id recordId;
+
+    @TestVisible
+    private Entry(String severity, String source, String message) {
+      this.severity = severity;
+      this.source = source;
+      this.message = message;
+    }
+
+    private Entry withStackTrace(String stackTrace) {
+      this.stackTrace = stackTrace;
+      return this;
+    }
+
+    private Entry forRecord(Id recordId) {
+      this.recordId = recordId;
+      return this;
+    }
   }
 
   /** One log entry sent from a Flow. */
@@ -85,45 +114,30 @@ public inherited sharing class FieldOpsLogger {
     for (FlowLogRequest request : requests) {
       events.add(
         buildEvent(
-          normaliseSeverity(request.severity),
-          request.source,
-          request.message,
-          null,
-          request.recordId
+          new Entry(
+              normaliseSeverity(request.severity),
+              request.source,
+              request.message
+            )
+            .forRecord(request.recordId)
         )
       );
     }
     publishEvents(events);
   }
 
-  private static void publish(
-    String severity,
-    String source,
-    String message,
-    String stackTrace,
-    Id recordId
-  ) {
-    publishEvents(
-      new List<Log_Event__e>{
-        buildEvent(severity, source, message, stackTrace, recordId)
-      }
-    );
+  private static void publish(Entry entry) {
+    publishEvents(new List<Log_Event__e>{ buildEvent(entry) });
   }
 
   @TestVisible
-  private static Log_Event__e buildEvent(
-    String severity,
-    String source,
-    String message,
-    String stackTrace,
-    Id recordId
-  ) {
+  private static Log_Event__e buildEvent(Entry entry) {
     return new Log_Event__e(
-      Severity__c = severity,
-      Source__c = source?.left(MAX_TEXT),
-      Message__c = message?.left(MAX_LONG_TEXT),
-      Stack_Trace__c = stackTrace?.left(MAX_LONG_TEXT),
-      Record_Id__c = recordId,
+      Severity__c = entry.severity,
+      Source__c = entry.source?.left(MAX_TEXT),
+      Message__c = entry.message?.left(MAX_LONG_TEXT),
+      Stack_Trace__c = entry.stackTrace?.left(MAX_LONG_TEXT),
+      Record_Id__c = entry.recordId,
       User_Id__c = UserInfo.getUserId()
     );
   }
