@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Dubai North</fullName>
+        <default>false</default>
+        <label>Dubai North</label>
+    </customValue>
+    <customValue>
+        <fullName>Dubai South</fullName>
+        <default>false</default>
+        <label>Dubai South</label>
+    </customValue>
+    <customValue>
+        <fullName>Abu Dhabi</fullName>
+        <default>false</default>
+        <label>Abu Dhabi</label>
+    </customValue>
+    <customValue>
+        <fullName>Riyadh</fullName>
+        <default>false</default>
+        <label>Riyadh</label>
+    </customValue>
+    <description
+  >Service regions for properties, technicians and vendors. Sample values; each client defines its own. Source: FR-PRO-001.1, FR-TEC-006.3.</description>
+    <masterLabel>FO360 Service Regions</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

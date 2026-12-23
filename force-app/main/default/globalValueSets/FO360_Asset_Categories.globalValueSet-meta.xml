@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>HVAC</fullName>
+        <default>false</default>
+        <label>HVAC</label>
+    </customValue>
+    <customValue>
+        <fullName>Electrical</fullName>
+        <default>false</default>
+        <label>Electrical</label>
+    </customValue>
+    <customValue>
+        <fullName>Plumbing</fullName>
+        <default>false</default>
+        <label>Plumbing</label>
+    </customValue>
+    <customValue>
+        <fullName>Lift &amp; escalator</fullName>
+        <default>false</default>
+        <label>Lift &amp; escalator</label>
+    </customValue>
+    <customValue>
+        <fullName>Fire &amp; safety</fullName>
+        <default>false</default>
+        <label>Fire &amp; safety</label>
+    </customValue>
+    <customValue>
+        <fullName>Generator</fullName>
+        <default>false</default>
+        <label>Generator</label>
+    </customValue>
+    <customValue>
+        <fullName>Pumps</fullName>
+        <default>false</default>
+        <label>Pumps</label>
+    </customValue>
+    <customValue>
+        <fullName>Building fabric</fullName>
+        <default>false</default>
+        <label>Building fabric</label>
+    </customValue>
+    <customValue>
+        <fullName>Other</fullName>
+        <default>false</default>
+        <label>Other</label>
+    </customValue>
+    <description>Equipment categories. Source: FR-AST-001.</description>
+    <masterLabel>FO360 Asset Categories</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>
