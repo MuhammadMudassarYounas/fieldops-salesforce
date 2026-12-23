@@ -11,6 +11,8 @@
     <label>FieldOps 360</label>
     <navType>Standard</navType>
     <tabs>standard-home</tabs>
+    <tabs>standard-Account</tabs>
+    <tabs>standard-Contact</tabs>
     <tabs>Application_Log__c</tabs>
     <uiType>Lightning</uiType>
 </CustomApplication>

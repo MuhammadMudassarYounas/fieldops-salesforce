@@ -1,0 +1,124 @@
+/**
+ * Test data factory shared by every FieldOps 360 test class.
+ *
+ * `new...` methods build records without saving them; `create...` methods save them in system mode,
+ * because setup data must not depend on the running user's access (API 68 runs DML in user mode).
+ */
+@IsTest
+public class FieldOpsTestData {
+  public static final String GROUP_OPERATIONS_MANAGER = 'FO360_Operations_Manager';
+  public static final String GROUP_SERVICE_COORDINATOR = 'FO360_Service_Coordinator';
+  public static final String GROUP_FIELD_TECHNICIAN = 'FO360_Field_Technician';
+  public static final String GROUP_VENDOR_MANAGER = 'FO360_Vendor_Manager';
+  public static final String GROUP_FINANCE_MANAGER = 'FO360_Finance_Manager';
+
+  private static final String MINIMUM_ACCESS_PROFILE = 'Minimum Access - Salesforce';
+  private static Integer uniqueCounter = 0;
+
+  /**
+   * Lets a test record save past duplicate rules that only alert. Apex saves are blocked by such
+   * rules unless they allow it, while a user clicking Save would see the alert and could continue.
+   */
+  public static SObject allowDuplicates(SObject record) {
+    Database.DMLOptions options = new Database.DMLOptions();
+    options.DuplicateRuleHeader.allowSave = true;
+    record.setOptions(options);
+    return record;
+  }
+
+  public static Id customerRecordTypeId() {
+    return Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName()
+      .get('Customer')
+      .getRecordTypeId();
+  }
+
+  /** A valid customer: Commercial, Active, United Arab Emirates. */
+  public static Account newCustomer(String name) {
+    return (Account) allowDuplicates(
+      new Account(
+        Name = name,
+        RecordTypeId = customerRecordTypeId(),
+        Customer_Type__c = 'Commercial',
+        Customer_Status__c = 'Active',
+        Country__c = 'United Arab Emirates'
+      )
+    );
+  }
+
+  public static Account createCustomer(String name) {
+    Account customer = newCustomer(name);
+    Database.insert(customer, AccessLevel.SYSTEM_MODE);
+    return customer;
+  }
+
+  /** A valid, active customer contact. `roles` is semicolon-separated, for example 'Primary;Billing'. */
+  public static Contact newContact(
+    Id accountId,
+    String lastName,
+    String roles
+  ) {
+    return (Contact) allowDuplicates(
+      new Contact(
+        AccountId = accountId,
+        LastName = lastName,
+        Email = lastName.replaceAll('[^A-Za-z0-9]', '').toLowerCase() +
+          '@example.com',
+        Contact_Roles__c = roles,
+        Active__c = true
+      )
+    );
+  }
+
+  /** A customer with one active primary contact. */
+  public static Account createCustomerWithPrimary(String name) {
+    Account customer = createCustomer(name);
+    Database.insert(
+      newContact(customer.Id, name + ' Primary', 'Primary'),
+      AccessLevel.SYSTEM_MODE
+    );
+    return customer;
+  }
+
+  /**
+   * Creates a user on the Minimum Access profile with one FieldOps 360 permission set group, so the
+   * user's access comes only from FieldOps 360. Call outside System.runAs blocks that do data DML.
+   */
+  public static User createUser(String permissionSetGroupName) {
+    PermissionSetGroup accessGroup = [
+      SELECT Id
+      FROM PermissionSetGroup
+      WHERE DeveloperName = :permissionSetGroupName
+      WITH SYSTEM_MODE
+    ];
+    Test.calculatePermissionSetGroup(accessGroup.Id);
+
+    uniqueCounter++;
+    String unique =
+      String.valueOf(Datetime.now().getTime()) +
+      '.' +
+      uniqueCounter;
+    User user = new User(
+      ProfileId = [
+        SELECT Id
+        FROM Profile
+        WHERE Name = :MINIMUM_ACCESS_PROFILE
+        WITH SYSTEM_MODE
+      ]
+      .Id,
+      LastName = permissionSetGroupName,
+      Alias = 'fo' + String.valueOf(uniqueCounter).leftPad(4, '0'),
+      Email = 'fo360.test@example.com',
+      Username = 'fo360.' + unique + '@example.com.test',
+      TimeZoneSidKey = 'Asia/Dubai',
+      LocaleSidKey = 'en_US',
+      EmailEncodingKey = 'UTF-8',
+      LanguageLocaleKey = 'en_US'
+    );
+    insert user;
+    insert new PermissionSetAssignment(
+      AssigneeId = user.Id,
+      PermissionSetGroupId = accessGroup.Id
+    );
+    return user;
+  }
+}

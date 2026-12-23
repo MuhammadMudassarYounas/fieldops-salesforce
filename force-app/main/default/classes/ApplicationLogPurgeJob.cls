@@ -46,8 +46,21 @@ public without sharing class ApplicationLogPurgeJob implements Database.Batchabl
     Database.executeBatch(new ApplicationLogPurgeJob(), BATCH_SIZE);
   }
 
-  /** Schedules the daily purge. Returns the scheduled job ID. */
+  /**
+   * Schedules the daily purge and returns the scheduled job ID. Safe to call again: when the job
+   * is already scheduled, the existing job's ID is returned and nothing new is scheduled.
+   */
   public static Id scheduleDaily() {
+    List<CronTrigger> existing = [
+      SELECT Id
+      FROM CronTrigger
+      WHERE CronJobDetail.Name = :JOB_NAME
+      WITH SYSTEM_MODE
+      LIMIT 1
+    ];
+    if (!existing.isEmpty()) {
+      return existing[0].Id;
+    }
     return System.schedule(
       JOB_NAME,
       DAILY_AT_2AM,

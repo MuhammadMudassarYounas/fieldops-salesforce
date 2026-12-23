@@ -61,6 +61,14 @@ try {
 
 In Flows, add the **FieldOps 360: Write Log** action to fault paths.
 
+## Modules
+
+| Module    | Requirements             | Main components                                                                                                                                                     |
+| --------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Customers | FR-CUS-001 to FR-CUS-005 | Account record type `Customer`, customer and contact fields, `CustomerContactService` (one primary contact per customer), duplicate rule `FO360_Customer_Duplicate` |
+
+Test data for every module comes from `FieldOpsTestData`. It saves setup records in system mode and lets them past duplicate alerts, so tests check business rules, not the running user's access.
+
 ## Access model
 
 Users get exactly one permission set group for their persona. Capability permission sets are added to the groups as each module is delivered. See [User Roles & Permissions](https://github.com/MuhammadMudassarYounas/fieldops-documentation/tree/main/docs/permissions).
@@ -73,6 +81,15 @@ Users get exactly one permission set group for their persona. Capability permiss
 | `FO360_Field_Technician`     | UR-004 Field Technician     |
 | `FO360_Vendor_Manager`       | UR-006 Vendor Manager       |
 | `FO360_Finance_Manager`      | UR-007 Finance Manager      |
+
+## Org setup
+
+Do these once in every org before the first deployment:
+
+1. **Allow deployments while Apex jobs are scheduled.** Setup → Deployment Settings → tick _Allow deployments of components when corresponding Apex jobs are pending or in progress_. Without it, every deployment fails once the log purge job is scheduled, because Salesforce locks classes that scheduled jobs use.
+2. **Page layouts for your profiles.** The deployment assigns `Account-FO360 Customer Layout` (Customer record type) and `Contact-FO360 Contact Layout` to the System Administrator profile only. Assign them to the profiles your FieldOps users have. FieldOps 360 does not change other profiles' layouts.
+
+The deployment does not change org-wide settings such as sharing defaults or standard picklist values. The Customer record type shows a subset of the standard Industry values.
 
 ## Local development
 
