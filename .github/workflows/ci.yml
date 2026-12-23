@@ -1,0 +1,145 @@
+# Quality gates for the FieldOps 360 Salesforce app.
+# Every job here is a required status check on `main`: if any job fails, the pull request cannot be merged.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-checks:
+    name: Static checks (Prettier, ESLint, LWC Jest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Formatting (Prettier)
+        run: npm run prettier:verify
+      - name: Lint LWC and Aura JavaScript (ESLint)
+        run: npm run lint
+      - name: LWC unit tests (Jest)
+        run: npm run test:unit:coverage
+
+  apex-analysis:
+    name: Apex code analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for Apex code
+        id: apex
+        run: |
+          if find force-app -name '*.cls' -o -name '*.trigger' | grep -q .; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "No Apex code yet: nothing to analyse."
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.apex.outputs.present == 'true'
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        if: steps.apex.outputs.present == 'true'
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Install Salesforce CLI and Code Analyzer
+        if: steps.apex.outputs.present == 'true'
+        run: |
+          npm install --global @salesforce/cli
+          sf plugins install code-analyzer
+      # Fails on any violation of severity 1 (Critical) or 2 (High).
+      - name: Run Code Analyzer
+        if: steps.apex.outputs.present == 'true'
+        run: sf code-analyzer run --workspace force-app --rule-selector Recommended --severity-threshold 2 --output-file code-analyzer-results.html
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.apex.outputs.present == 'true'
+        with:
+          name: code-analyzer-results
+          path: code-analyzer-results.html
+
+  validate-deploy:
+    name: Validate deploy and Apex tests (fieldops org)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for metadata
+        id: meta
+        run: |
+          if find force-app -type f | grep -q .; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "force-app is empty: nothing to validate."
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.meta.outputs.present == 'true'
+        with:
+          node-version: 22
+      - name: Install Salesforce CLI
+        if: steps.meta.outputs.present == 'true'
+        run: npm install --global @salesforce/cli
+      - name: Authenticate to the fieldops org
+        if: steps.meta.outputs.present == 'true'
+        env:
+          SFDX_AUTH_URL: ${{ secrets.SFDX_AUTH_URL_FIELDOPS }}
+        run: |
+          if [ -z "$SFDX_AUTH_URL" ]; then
+            echo "::error::Repository secret SFDX_AUTH_URL_FIELDOPS is not set."
+            exit 1
+          fi
+          echo "$SFDX_AUTH_URL" > auth-url.txt
+          sf org login sfdx-url --sfdx-url-file auth-url.txt --alias ci-org
+          rm -f auth-url.txt
+      # Check-only deploy: nothing is saved to the org. Runs every local Apex test
+      # and fails if any test fails or org-wide coverage is below 75%.
+      - name: Validate deployment and run Apex tests
+        if: steps.meta.outputs.present == 'true'
+        run: >
+          sf project deploy validate
+          --source-dir force-app
+          --target-org ci-org
+          --test-level RunLocalTests
+          --coverage-formatters text-summary
+          --wait 60
+
+  pr-title:
+    name: PR title format
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    steps:
+      # Enforces Conventional Commits, e.g. "feat(req): add request approval".
+      # The PR title becomes the squash-merge commit message on main.
+      - uses: amannn/action-semantic-pull-request@v5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            docs
+            chore
+            ci
+            refactor
+            test
+            style
+            perf
+            build
+            revert
+          requireScope: false
