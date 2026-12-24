@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FO360_Property_Move_Needs_Permission</fullName>
+    <active>true</active>
+    <description
+  >FR-PRO-002.1 Only managers can move a property to another customer (FO360_Move_Property_Customer).</description>
+    <errorConditionFormula
+  >NOT(ISNEW()) &amp;&amp; ISCHANGED(Customer__c) &amp;&amp; NOT($Permission.FO360_Move_Property_Customer)</errorConditionFormula>
+    <errorDisplayField>Customer__c</errorDisplayField>
+    <errorMessage
+  >Only managers can move a property to another customer.</errorMessage>
+</ValidationRule>

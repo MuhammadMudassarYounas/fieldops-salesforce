@@ -94,6 +94,54 @@ public class FieldOpsTestData {
     return customer;
   }
 
+  /** A valid active property of the customer, in Dubai South. */
+  public static Property__c newProperty(Id customerId, String name) {
+    return new Property__c(
+      Name = name,
+      Customer__c = customerId,
+      Property_Type__c = 'Office',
+      Status__c = 'Active',
+      Street__c = 'Al Marsa Street',
+      City__c = 'Dubai',
+      Country__c = 'United Arab Emirates',
+      Service_Region__c = 'Dubai South'
+    );
+  }
+
+  public static Property__c createProperty(Id customerId, String name) {
+    Property__c property = newProperty(customerId, name);
+    Database.insert(property, AccessLevel.SYSTEM_MODE);
+    return property;
+  }
+
+  /**
+   * An active service location. Top-level locations are Buildings and the others Floors; set
+   * `Location_Type__c` afterwards when a test needs another type.
+   */
+  public static Service_Location__c newLocation(
+    Id propertyId,
+    String name,
+    Id parentId
+  ) {
+    return new Service_Location__c(
+      Property__c = propertyId,
+      Name = name,
+      Location_Type__c = parentId == null ? 'Building' : 'Floor',
+      Parent_Location__c = parentId,
+      Active__c = true
+    );
+  }
+
+  public static Service_Location__c createLocation(
+    Id propertyId,
+    String name,
+    Id parentId
+  ) {
+    Service_Location__c location = newLocation(propertyId, name, parentId);
+    Database.insert(location, AccessLevel.SYSTEM_MODE);
+    return location;
+  }
+
   /**
    * Creates a user on the Minimum Access profile with one FieldOps 360 permission set group, so the
    * user's access comes only from FieldOps 360. Call outside System.runAs blocks that do data DML.

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Access_Instructions__c</fullName>
+    <description
+  >FR-PRO-001.1 Gate codes, parking, security desk. Visible to technicians; hidden from finance and vendor managers (FO360-SEC-001).</description>
+    <inlineHelpText
+  >How technicians get in: gate code, parking, security desk.</inlineHelpText>
+    <label>Access Instructions</label>
+    <length>32768</length>
+    <visibleLines>4</visibleLines>
+    <trackHistory>false</trackHistory>
+    <type>LongTextArea</type>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Coordinates__c</fullName>
+    <description
+  >FR-PRO-003.1 Map position (latitude, longitude), shown on the property page map (FR-PRO-003.2).</description>
+    <inlineHelpText
+  >Latitude and longitude in decimal degrees, for example 25.0800, 55.1400. The map uses the address when empty.</inlineHelpText>
+    <label>Coordinates</label>
+    <displayLocationInDecimal>true</displayLocationInDecimal>
+    <required>false</required>
+    <scale>6</scale>
+    <trackHistory>false</trackHistory>
+    <type>Location</type>
+</CustomField>

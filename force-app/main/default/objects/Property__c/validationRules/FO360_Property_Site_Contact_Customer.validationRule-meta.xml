@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FO360_Property_Site_Contact_Customer</fullName>
+    <active>true</active>
+    <description
+  >VR-PRO-004 The site contact must belong to the property's customer.</description>
+    <errorConditionFormula
+  >NOT(ISBLANK(Site_Contact__c)) &amp;&amp; Site_Contact__r.AccountId &lt;&gt; Customer__c</errorConditionFormula>
+    <errorDisplayField>Site_Contact__c</errorDisplayField>
+    <errorMessage
+  >The site contact must be a contact of this property's customer.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_Region__c</fullName>
+    <description
+  >FR-PRO-001.1 Used for technician matching and the SLA time zone.</description>
+    <inlineHelpText
+  >Technicians and SLA business hours are chosen by region.</inlineHelpText>
+    <label>Service Region</label>
+    <required>true</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>FO360_Service_Regions</valueSetName>
+    </valueSet>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+</CustomField>

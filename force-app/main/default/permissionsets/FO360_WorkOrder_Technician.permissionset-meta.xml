@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+  >Field technician access to their jobs. Now: property access instructions (needed on site). Assigned work orders, checklist items and asset status are added by the Work Orders module. Source: FO360-SEC-001.</description>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Property__c.Access_Instructions__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>FO360 Work Order Technician</label>
+</PermissionSet>

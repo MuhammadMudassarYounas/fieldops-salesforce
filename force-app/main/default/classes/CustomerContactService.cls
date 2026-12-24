@@ -107,12 +107,7 @@ public with sharing class CustomerContactService {
       ) {
         continue;
       }
-      Contact previous = oldById == null ? null : oldById.get(contact.Id);
-      Boolean wasPrimaryHere =
-        previous != null &&
-        isActivePrimary(previous) &&
-        previous.AccountId == contact.AccountId;
-      if (wasPrimaryHere) {
+      if (wasPrimaryOfSameCustomer(contact, oldById)) {
         accountsKeepingPrimary.add(contact.AccountId);
       } else {
         newPrimaries.add(contact);
@@ -131,6 +126,17 @@ public with sharing class CustomerContactService {
       }
     }
     return promotedByAccount;
+  }
+
+  /** True when the contact was already the active primary contact of the same customer. */
+  private static Boolean wasPrimaryOfSameCustomer(
+    Contact contact,
+    Map<Id, Contact> oldById
+  ) {
+    Contact previous = oldById == null ? null : oldById.get(contact.Id);
+    return previous != null &&
+      isActivePrimary(previous) &&
+      previous.AccountId == contact.AccountId;
   }
 
   /**
