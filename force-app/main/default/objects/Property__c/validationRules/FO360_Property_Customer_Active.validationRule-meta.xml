@@ -3,9 +3,9 @@
     <fullName>FO360_Property_Customer_Active</fullName>
     <active>true</active>
     <description
-  >VR-PRO-001 New properties, and properties moved to another customer, need an active customer.</description>
+  >VR-PRO-001 New properties, and properties moved to another customer, need an active customer. Accounts that are not customers are rejected: their status also defaults to Active.</description>
     <errorConditionFormula
-  >(ISNEW() || ISCHANGED(Customer__c)) &amp;&amp; TEXT(Customer__r.Customer_Status__c) &lt;&gt; 'Active'</errorConditionFormula>
+  >(ISNEW() || ISCHANGED(Customer__c)) &amp;&amp; (Customer__r.RecordType.DeveloperName &lt;&gt; 'Customer' || TEXT(Customer__r.Customer_Status__c) &lt;&gt; 'Active')</errorConditionFormula>
     <errorDisplayField>Customer__c</errorDisplayField>
     <errorMessage
   >You can only add properties to active customers.</errorMessage>

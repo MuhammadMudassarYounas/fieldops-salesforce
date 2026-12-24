@@ -70,6 +70,27 @@ private class PropertyValidationTest {
   }
 
   @IsTest
+  static void accountsThatAreNotCustomersCannotOwnProperties() {
+    Account supplier = FieldOpsTestData.createOtherAccount('Supplier');
+
+    Database.SaveResult result;
+    // createOtherAccount inserts a user; runAs avoids a mixed DML error here.
+    System.runAs(new User(Id = UserInfo.getUserId())) {
+      result = Database.insert(
+        FieldOpsTestData.newProperty(supplier.Id, 'Supplier Site'),
+        false,
+        AccessLevel.SYSTEM_MODE
+      );
+    }
+
+    Assert.areEqual(
+      'You can only add properties to active customers.',
+      saveError(result),
+      'VR-PRO-001: only customer accounts can own properties'
+    );
+  }
+
+  @IsTest
   static void existingPropertyStaysEditableWhenCustomerIsOnHold() {
     Account active = customer('Al Noor Towers LLC');
     Property__c property = FieldOpsTestData.createProperty(

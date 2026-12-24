@@ -66,7 +66,7 @@ In Flows, add the **FieldOps 360: Write Log** action to fault paths.
 | Module     | Requirements             | Main components                                                                                                                                                               |
 | ---------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Customers  | FR-CUS-001 to FR-CUS-005 | Account record type `Customer`, customer and contact fields, `CustomerContactService` (one primary contact per customer), duplicate rule `FO360_Customer_Duplicate`           |
-| Properties | FR-PRO-001 to FR-PRO-005 | `Property__c`, `Service_Location__c` (three levels), `ServiceLocationService` (hierarchy rules), `propertyMap` Lightning component, permission `FO360_Move_Property_Customer` |
+| Properties | FR-PRO-001 to FR-PRO-004 | `Property__c`, `Service_Location__c` (three levels), `ServiceLocationService` (hierarchy rules), `propertyMap` Lightning component, permission `FO360_Move_Property_Customer` |
 
 Test data for every module comes from `FieldOpsTestData`. It saves setup records in system mode and lets them past duplicate alerts, so tests check business rules, not the running user's access.
 
