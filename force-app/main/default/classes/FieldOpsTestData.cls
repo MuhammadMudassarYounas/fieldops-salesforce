@@ -142,6 +142,23 @@ public class FieldOpsTestData {
     return location;
   }
 
+  /** An operational, Medium-criticality HVAC asset at the property. */
+  public static Equipment__c newEquipment(Id propertyId, String name) {
+    return new Equipment__c(
+      Name = name,
+      Property__c = propertyId,
+      Category__c = 'HVAC',
+      Status__c = 'Operational',
+      Criticality__c = 'Medium'
+    );
+  }
+
+  public static Equipment__c createEquipment(Id propertyId, String name) {
+    Equipment__c asset = newEquipment(propertyId, name);
+    Database.insert(asset, AccessLevel.SYSTEM_MODE);
+    return asset;
+  }
+
   /**
    * Creates a user on the Minimum Access profile with one FieldOps 360 permission set group, so the
    * user's access comes only from FieldOps 360. Call outside System.runAs blocks that do data DML.

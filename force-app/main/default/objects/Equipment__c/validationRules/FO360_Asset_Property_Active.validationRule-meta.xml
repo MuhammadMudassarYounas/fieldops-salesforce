@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FO360_Asset_Property_Active</fullName>
+    <active>true</active>
+    <description
+  >FR-AST-003.1 New assets, and assets moved to another property, need an active property (data dictionary: active properties only).</description>
+    <errorConditionFormula
+  >(ISNEW() || ISCHANGED(Property__c)) &amp;&amp; TEXT(Property__r.Status__c) &lt;&gt; 'Active'</errorConditionFormula>
+    <errorDisplayField>Property__c</errorDisplayField>
+    <errorMessage>Choose an active property.</errorMessage>
+</ValidationRule>

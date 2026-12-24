@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FO360_Asset_Decommissioned_Final</fullName>
+    <active>true</active>
+    <description>AST status model: Decommissioned is final.</description>
+    <errorConditionFormula
+  >NOT(ISNEW()) &amp;&amp; ISCHANGED(Status__c) &amp;&amp; ISPICKVAL(PRIORVALUE(Status__c), 'Decommissioned')</errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage
+  >This asset is decommissioned and can't return to service.</errorMessage>
+</ValidationRule>

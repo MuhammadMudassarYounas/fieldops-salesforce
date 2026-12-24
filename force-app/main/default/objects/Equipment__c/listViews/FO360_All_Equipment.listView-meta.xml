@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FO360_All_Equipment</fullName>
+    <columns>NAME</columns>
+    <columns>Asset_Number__c</columns>
+    <columns>Category__c</columns>
+    <columns>Property__c</columns>
+    <columns>Service_Location__c</columns>
+    <columns>Status__c</columns>
+    <columns>Criticality__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>FO360 All Equipment</label>
+</ListView>

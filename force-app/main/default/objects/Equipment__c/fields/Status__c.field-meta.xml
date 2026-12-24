@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status__c</fullName>
+    <description
+  >AST status model. Decommissioned needs FO360_Decommission_Asset and is final.</description>
+    <inlineHelpText
+  >Decommissioning is done with the Decommission button and cannot be undone.</inlineHelpText>
+    <label>Status</label>
+    <required>true</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Operational</fullName>
+                <default>true</default>
+                <label>Operational</label>
+            </value>
+            <value>
+                <fullName>Needs attention</fullName>
+                <default>false</default>
+                <label>Needs attention</label>
+            </value>
+            <value>
+                <fullName>Out of service</fullName>
+                <default>false</default>
+                <label>Out of service</label>
+            </value>
+            <value>
+                <fullName>Decommissioned</fullName>
+                <default>false</default>
+                <label>Decommissioned</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+</CustomField>

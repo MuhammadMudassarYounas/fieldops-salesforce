@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Criticality__c</fullName>
+    <defaultValue>&quot;Medium&quot;</defaultValue>
+    <description
+  >FR-REQ-004.1 How critical the asset is. Used to suggest the priority of requests for it. New assets default to Medium.</description>
+    <inlineHelpText
+  >Used to suggest the priority of requests for this asset.</inlineHelpText>
+    <label>Criticality</label>
+    <required>true</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>FO360_Priorities</valueSetName>
+    </valueSet>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+</CustomField>

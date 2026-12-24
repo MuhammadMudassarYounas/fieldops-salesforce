@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FO360_Equipment_Compact</fullName>
+    <fields>Name</fields>
+    <fields>Asset_Number__c</fields>
+    <fields>Category__c</fields>
+    <fields>Property__c</fields>
+    <fields>Status__c</fields>
+    <fields>Criticality__c</fields>
+    <fields>Warranty_Status__c</fields>
+    <label>FO360 Equipment Compact</label>
+</CompactLayout>

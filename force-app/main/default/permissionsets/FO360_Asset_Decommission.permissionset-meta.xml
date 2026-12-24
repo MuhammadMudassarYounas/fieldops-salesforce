@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>FO360_Decommission_Asset</name>
+    </customPermissions>
+    <description
+  >Decommission equipment (the Decommission button and the status change behind it). Operations Managers and administrators. Source: FO360-SEC-001 action permissions.</description>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>FO360_Decommission_Asset</flow>
+    </flowAccesses>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>FO360 Asset Decommission</label>
+</PermissionSet>

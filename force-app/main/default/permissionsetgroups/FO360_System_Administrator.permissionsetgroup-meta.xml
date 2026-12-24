@@ -5,6 +5,8 @@
     <hasActivationRequired>false</hasActivationRequired>
     <label>FO360 System Administrator</label>
     <permissionSets>FO360_Admin</permissionSets>
+    <permissionSets>FO360_Asset_Decommission</permissionSets>
+    <permissionSets>FO360_Asset_Manage</permissionSets>
     <permissionSets>FO360_Base</permissionSets>
     <permissionSets>FO360_Cost_View</permissionSets>
     <permissionSets>FO360_Customer_Contract</permissionSets>

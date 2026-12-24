@@ -49,4 +49,14 @@
         <value
     >Locations can be nested up to three levels deep. Moving this location would put its child locations deeper than that.</value>
     </labels>
+    <labels>
+        <fullName>FO360_Error_Duplicate_Serial</fullName>
+        <categories>FieldOps 360</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription
+    >VR-AST-005: serial number already used</shortDescription>
+        <value
+    >Another asset from this manufacturer already has this serial number.</value>
+    </labels>
 </CustomLabels>

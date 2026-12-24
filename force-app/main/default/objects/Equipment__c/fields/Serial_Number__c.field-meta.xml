@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Serial_Number__c</fullName>
+    <description
+  >FR-AST-002.2 Manufacturer serial number. Unique within the same manufacturer (VR-AST-005).</description>
+    <label>Serial Number</label>
+    <externalId>false</externalId>
+    <length>80</length>
+    <required>false</required>
+    <unique>false</unique>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+</CustomField>

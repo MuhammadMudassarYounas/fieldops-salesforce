@@ -132,6 +132,15 @@
     <relatedLists>
         <relatedList>RelatedEntityHistoryList</relatedList>
     </relatedLists>
+    <relatedLists>
+        <fields>NAME</fields>
+        <fields>Asset_Number__c</fields>
+        <fields>Category__c</fields>
+        <fields>Status__c</fields>
+        <fields>Criticality__c</fields>
+        <fields>Service_Location__c</fields>
+        <relatedList>Equipment__c.Property__c</relatedList>
+    </relatedLists>
     <showEmailCheckbox>false</showEmailCheckbox>
     <showHighlightsPanel>false</showHighlightsPanel>
     <showInteractionLogPanel>false</showInteractionLogPanel>
