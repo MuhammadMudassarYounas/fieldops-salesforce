@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FO360_Asset_Location_Same_Property</fullName>
+    <active>true</active>
+    <description
+  >VR-AST-003 The service location must belong to the asset's property.</description>
+    <errorConditionFormula
+  >NOT(ISBLANK(Service_Location__c)) &amp;&amp; Service_Location__r.Property__c &lt;&gt; Property__c</errorConditionFormula>
+    <errorDisplayField>Service_Location__c</errorDisplayField>
+    <errorMessage
+  >Choose a service location in this asset's property.</errorMessage>
+</ValidationRule>

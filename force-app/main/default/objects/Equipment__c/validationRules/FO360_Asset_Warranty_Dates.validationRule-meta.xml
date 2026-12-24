@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FO360_Asset_Warranty_Dates</fullName>
+    <active>true</active>
+    <description
+  >VR-AST-001 Warranty end date must be on or after the start date.</description>
+    <errorConditionFormula
+  >NOT(ISBLANK(Warranty_Start_Date__c)) &amp;&amp; NOT(ISBLANK(Warranty_End_Date__c)) &amp;&amp; Warranty_End_Date__c &lt; Warranty_Start_Date__c</errorConditionFormula>
+    <errorDisplayField>Warranty_End_Date__c</errorDisplayField>
+    <errorMessage
+  >Warranty end date can't be before the start date.</errorMessage>
+</ValidationRule>

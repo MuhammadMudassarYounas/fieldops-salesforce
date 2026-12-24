@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_Location__c</fullName>
+    <description
+  >FR-AST-003.1 Optional location inside the property (VR-AST-003). Moves are kept in history (FR-AST-005.3).</description>
+    <inlineHelpText
+  >Only locations in this asset's property are shown.</inlineHelpText>
+    <label>Service Location</label>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>Service_Location__c.Property__c</field>
+            <operation>equals</operation>
+            <valueField>$Source.Property__c</valueField>
+        </filterItems>
+        <isOptional>true</isOptional>
+    </lookupFilter>
+    <referenceTo>Service_Location__c</referenceTo>
+    <relationshipLabel>Equipment</relationshipLabel>
+    <relationshipName>Equipment</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>

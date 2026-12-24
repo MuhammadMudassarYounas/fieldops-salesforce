@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Asset_Number__c</fullName>
+    <description
+  >FR-AST-002.1 System asset number users quote, for example AST-000078.</description>
+    <label>Asset Number</label>
+    <displayFormat>AST-{000000}</displayFormat>
+    <externalId>false</externalId>
+    <trackHistory>false</trackHistory>
+    <type>AutoNumber</type>
+</CustomField>

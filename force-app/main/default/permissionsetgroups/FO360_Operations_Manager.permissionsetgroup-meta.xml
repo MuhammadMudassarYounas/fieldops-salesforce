@@ -4,6 +4,8 @@
   >UR-002 Operations Manager (also used by the Business Owner, ST-001). Assign this one group per user; capability permission sets are added as modules are delivered. Source: FO360-SEC-001 personas.</description>
     <hasActivationRequired>false</hasActivationRequired>
     <label>FO360 Operations Manager</label>
+    <permissionSets>FO360_Asset_Decommission</permissionSets>
+    <permissionSets>FO360_Asset_Manage</permissionSets>
     <permissionSets>FO360_Base</permissionSets>
     <permissionSets>FO360_Cost_View</permissionSets>
     <permissionSets>FO360_Customer_Contract</permissionSets>

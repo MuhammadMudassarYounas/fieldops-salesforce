@@ -1,4 +1,4 @@
-// FieldOps 360 — sample customers, contacts, properties and locations for demos and UAT in a
+// FieldOps 360 — sample customers, contacts, properties, locations and equipment for demos and UAT in a
 // development org. Run with:  sf apex run --file scripts/apex/sample-data.apex --target-org fieldops
 // All companies and people are fictional; emails use example.com. Safe to run again: customers
 // that already exist (by name) are skipped.
@@ -480,3 +480,167 @@ System.debug(
     locationCount +
     ' service locations.'
 );
+
+// ---------------------------------------------------------------- Equipment (assets)
+// Fictional serial numbers. Assets that already exist on a property (by name) are skipped.
+// property, asset name, category, location (null = whole property), status, criticality,
+// manufacturer, model, serial, years since install, warranty days left (null = no warranty)
+List<List<Object>> assetRows = new List<List<Object>>{
+  new List<Object>{
+    'Al Noor Tower A',
+    'Chiller 1',
+    'HVAC',
+    'Chiller Plant Room',
+    'Operational',
+    'High',
+    'Carrier',
+    '30XA-500',
+    'CXA-0001',
+    4,
+    400
+  },
+  new List<Object>{
+    'Al Noor Tower A',
+    'Chiller 2',
+    'HVAC',
+    'Chiller Plant Room',
+    'Needs attention',
+    'High',
+    'Carrier',
+    '30XA-500',
+    'CXA-0002',
+    4,
+    30
+  },
+  new List<Object>{
+    'Al Noor Tower A',
+    'Passenger Lift 1',
+    'Lift & escalator',
+    'Tower A',
+    'Operational',
+    'Critical',
+    'Otis',
+    'Gen2',
+    'OT-77120',
+    6,
+    -90
+  },
+  new List<Object>{
+    'Al Noor Tower A',
+    'Fire Pump',
+    'Fire & safety',
+    'Basement B1',
+    'Operational',
+    'Critical',
+    'Grundfos',
+    'NKF 80',
+    'GF-55810',
+    2,
+    700
+  },
+  new List<Object>{
+    'Al Noor Tower A',
+    'Rooftop Exhaust Fan',
+    'HVAC',
+    'Roof',
+    'Out of service',
+    'Medium',
+    'Daikin',
+    'RXF-12',
+    'DK-90311',
+    8,
+    null
+  },
+  new List<Object>{
+    'Gulf Horizon Corniche Hotel',
+    'Standby Generator',
+    'Generator',
+    'Main Building',
+    'Operational',
+    'Critical',
+    'Cummins',
+    'C1100D5',
+    'CU-22014',
+    3,
+    45
+  },
+  new List<Object>{
+    'Gulf Horizon Corniche Hotel',
+    'Kitchen Extract Hood',
+    'HVAC',
+    'Kitchen',
+    'Operational',
+    'Medium',
+    'Halton',
+    'KVF',
+    'HT-40021',
+    5,
+    -400
+  },
+  new List<Object>{
+    'Gulf Horizon Corniche Hotel',
+    'Pool Circulation Pump',
+    'Pumps',
+    'Pool Deck',
+    'Needs attention',
+    'Low',
+    'Pentair',
+    'WhisperFlo',
+    'PT-11873',
+    1,
+    500
+  }
+};
+
+Map<String, Property__c> propertyByName = new Map<String, Property__c>();
+for (Property__c p : [
+  SELECT
+    Id,
+    Name,
+    (SELECT Name FROM Equipment__r),
+    (SELECT Id, Name FROM Service_Locations__r)
+  FROM Property__c
+]) {
+  propertyByName.put(p.Name, p);
+}
+List<Equipment__c> newAssets = new List<Equipment__c>();
+for (List<Object> a : assetRows) {
+  Property__c prop = propertyByName.get((String) a[0]);
+  if (prop == null) {
+    continue;
+  }
+  Boolean exists = false;
+  for (Equipment__c e : prop.Equipment__r) {
+    exists = exists || e.Name == (String) a[1];
+  }
+  if (exists) {
+    continue;
+  }
+  Id locationId;
+  for (Service_Location__c sl : prop.Service_Locations__r) {
+    if (sl.Name == (String) a[3]) {
+      locationId = sl.Id;
+    }
+  }
+  Date installed = Date.today().addYears(-(Integer) a[9]);
+  newAssets.add(
+    new Equipment__c(
+      Property__c = prop.Id,
+      Name = (String) a[1],
+      Category__c = (String) a[2],
+      Service_Location__c = locationId,
+      Status__c = (String) a[4],
+      Criticality__c = (String) a[5],
+      Manufacturer__c = (String) a[6],
+      Model__c = (String) a[7],
+      Serial_Number__c = (String) a[8],
+      Install_Date__c = installed,
+      Warranty_Start_Date__c = a[10] == null ? null : installed,
+      Warranty_End_Date__c = a[10] == null
+        ? null
+        : Date.today().addDays((Integer) a[10])
+    )
+  );
+}
+insert newAssets;
+System.debug('Created ' + newAssets.size() + ' equipment records.');

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FO360_Asset_Decommission_Permission</fullName>
+    <active>true</active>
+    <description
+  >AST status model: only Operations Managers and administrators decommission assets (FO360_Decommission_Asset).</description>
+    <errorConditionFormula
+  >(ISNEW() || ISCHANGED(Status__c)) &amp;&amp; ISPICKVAL(Status__c, 'Decommissioned') &amp;&amp; NOT($Permission.FO360_Decommission_Asset)</errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage>Only managers can decommission an asset.</errorMessage>
+</ValidationRule>
