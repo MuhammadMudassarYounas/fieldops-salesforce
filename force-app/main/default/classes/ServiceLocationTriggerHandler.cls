@@ -1,5 +1,5 @@
 /**
- * Service location trigger handler. Keeps the location hierarchy valid (VR-PRO-003).
+ * Service location trigger handler. Keeps the location hierarchy valid (VR-PRO-003, VR-PRO-005).
  */
 public inherited sharing class ServiceLocationTriggerHandler extends TriggerHandler {
   protected override void beforeUpdate() {

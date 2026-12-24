@@ -1,5 +1,5 @@
 /**
- * Keeps the service location hierarchy valid (FR-PRO-004.1, VR-PRO-003).
+ * Keeps the service location hierarchy valid (FR-PRO-004.1, VR-PRO-003, VR-PRO-005).
  *
  * The `Level__c` formula and its validation rule stop a single location going deeper than three
  * levels. This class covers what they cannot see:
