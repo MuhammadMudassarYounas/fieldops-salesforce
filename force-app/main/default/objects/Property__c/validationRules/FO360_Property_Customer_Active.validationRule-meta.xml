@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FO360_Property_Customer_Active</fullName>
+    <active>true</active>
+    <description
+  >VR-PRO-001 New properties, and properties moved to another customer, need an active customer.</description>
+    <errorConditionFormula
+  >(ISNEW() || ISCHANGED(Customer__c)) &amp;&amp; TEXT(Customer__r.Customer_Status__c) &lt;&gt; 'Active'</errorConditionFormula>
+    <errorDisplayField>Customer__c</errorDisplayField>
+    <errorMessage
+  >You can only add properties to active customers.</errorMessage>
+</ValidationRule>

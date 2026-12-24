@@ -1,0 +1,21 @@
+<template>
+  <lightning-card title="Location" icon-name="standard:address">
+    <template lwc:if={hasMarkers}>
+      <lightning-map
+        map-markers={mapMarkers}
+        zoom-level="15"
+        list-view="hidden"
+      ></lightning-map>
+    </template>
+    <template lwc:elseif={errorMessage}>
+      <p class="slds-p-horizontal_small slds-text-color_error" role="alert">
+        {errorMessage}
+      </p>
+    </template>
+    <template lwc:elseif={showEmptyMessage}>
+      <p class="slds-p-horizontal_small slds-text-color_weak">
+        Add an address or coordinates to see this property on the map.
+      </p>
+    </template>
+  </lightning-card>
+</template>

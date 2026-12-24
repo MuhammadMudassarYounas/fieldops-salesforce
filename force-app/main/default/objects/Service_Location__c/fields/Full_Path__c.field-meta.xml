@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Full_Path__c</fullName>
+    <description
+  >FR-PRO-004.2 The location with its parents, for example "Tower B › Floor 12 › Unit 1204".</description>
+    <label>Full Path</label>
+    <formula
+  >IF(ISBLANK(Parent_Location__r.Parent_Location__c), "", Parent_Location__r.Parent_Location__r.Name &amp; " › ") &amp;
+IF(ISBLANK(Parent_Location__c), "", Parent_Location__r.Name &amp; " › ") &amp;
+Name</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+</CustomField>

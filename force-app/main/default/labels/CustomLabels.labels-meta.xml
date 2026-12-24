@@ -29,4 +29,24 @@
         <value
     >{0} is the current primary contact and has no other role. Give {0} another contact role, or make them inactive, then try again.</value>
     </labels>
+    <labels>
+        <fullName>FO360_Error_Location_Has_Children</fullName>
+        <categories>FieldOps 360</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription
+    >VR-PRO-003: location still has child locations</shortDescription>
+        <value
+    >This location has child locations. Move or delete them first.</value>
+    </labels>
+    <labels>
+        <fullName>FO360_Error_Location_Too_Deep</fullName>
+        <categories>FieldOps 360</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription
+    >VR-PRO-003: a move would nest locations too deep</shortDescription>
+        <value
+    >Locations can be nested up to three levels deep. Moving this location would put its child locations deeper than that.</value>
+    </labels>
 </CustomLabels>

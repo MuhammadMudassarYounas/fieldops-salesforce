@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+  >FR-PRO-002.1 Move a property to another customer. Operations Managers and administrators (FO360-SEC-001 action permissions).</description>
+    <isLicensed>false</isLicensed>
+    <label>FO360 Move Property Customer</label>
+</CustomPermission>

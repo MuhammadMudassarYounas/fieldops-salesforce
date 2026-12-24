@@ -117,6 +117,14 @@
         <relatedList>RelatedContactList</relatedList>
     </relatedLists>
     <relatedLists>
+        <fields>NAME</fields>
+        <fields>Property_Number__c</fields>
+        <fields>Property_Type__c</fields>
+        <fields>City__c</fields>
+        <fields>Status__c</fields>
+        <relatedList>Property__c.Customer__c</relatedList>
+    </relatedLists>
+    <relatedLists>
         <relatedList>RelatedActivityList</relatedList>
     </relatedLists>
     <relatedLists>

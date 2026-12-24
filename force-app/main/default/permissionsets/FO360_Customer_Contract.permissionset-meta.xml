@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>FO360_Move_Property_Customer</name>
+    </customPermissions>
     <description
-  >Edit contract terms on customers: SLA tier. Operations Managers and administrators only. Source: FO360-SEC-001 field access.</description>
+  >Manager-only changes to customer contracts and ownership: edit the SLA tier, move a property to another customer. Operations Managers and administrators. Source: FO360-SEC-001 field access and action permissions.</description>
     <fieldPermissions>
         <editable>true</editable>
         <field>Account.SLA_Tier__c</field>

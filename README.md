@@ -63,9 +63,10 @@ In Flows, add the **FieldOps 360: Write Log** action to fault paths.
 
 ## Modules
 
-| Module    | Requirements             | Main components                                                                                                                                                     |
-| --------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Customers | FR-CUS-001 to FR-CUS-005 | Account record type `Customer`, customer and contact fields, `CustomerContactService` (one primary contact per customer), duplicate rule `FO360_Customer_Duplicate` |
+| Module     | Requirements             | Main components                                                                                                                                                               |
+| ---------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Customers  | FR-CUS-001 to FR-CUS-005 | Account record type `Customer`, customer and contact fields, `CustomerContactService` (one primary contact per customer), duplicate rule `FO360_Customer_Duplicate`           |
+| Properties | FR-PRO-001 to FR-PRO-005 | `Property__c`, `Service_Location__c` (three levels), `ServiceLocationService` (hierarchy rules), `propertyMap` Lightning component, permission `FO360_Move_Property_Customer` |
 
 Test data for every module comes from `FieldOpsTestData`. It saves setup records in system mode and lets them past duplicate alerts, so tests check business rules, not the running user's access.
 
@@ -86,10 +87,25 @@ Users get exactly one permission set group for their persona. Capability permiss
 
 Do these once in every org before the first deployment:
 
-1. **Allow deployments while Apex jobs are scheduled.** Setup → Deployment Settings → tick _Allow deployments of components when corresponding Apex jobs are pending or in progress_. Without it, every deployment fails once the log purge job is scheduled, because Salesforce locks classes that scheduled jobs use.
+1. **Allow deployments while Apex jobs are scheduled.** Without it, every deployment fails once the log purge job is scheduled, because Salesforce locks classes that scheduled jobs use. In a development org, `scripts/org-setup` sets it (see below); in a client org, tick Setup → Deployment Settings → _Allow deployments of components when corresponding Apex jobs are pending or in progress_ with the client's approval.
 2. **Page layouts for your profiles.** The deployment assigns `Account-FO360 Customer Layout` (Customer record type) and `Contact-FO360 Contact Layout` to the System Administrator profile only. Assign them to the profiles your FieldOps users have. FieldOps 360 does not change other profiles' layouts.
 
-The deployment does not change org-wide settings such as sharing defaults or standard picklist values. The Customer record type shows a subset of the standard Industry values.
+The deployment does not change org-wide settings such as standard picklist values. The Customer record type shows a subset of the standard Industry values.
+
+### Development org: setup, test users and demo data
+
+```bash
+# Org settings and the "FO360 Platform User" profile (no data access of its own)
+sf project deploy start --metadata-dir scripts/org-setup --target-org fieldops
+
+# One test user per persona, each with one FO360 permission set group (no emails are sent)
+sf apex run --file scripts/apex/create-test-users.apex --target-org fieldops
+
+# Fictional customers, contacts, properties and locations; safe to run again
+sf apex run --file scripts/apex/sample-data.apex --target-org fieldops
+```
+
+Sign in as a test user with **Login As** (Setup → Users). Never run these scripts in a client's production org.
 
 ## Local development
 

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Level__c</fullName>
+    <description
+  >VR-PRO-003 1 for a top-level location, 2 for its children, 3 for theirs. 4 means too deep, or a loop in the hierarchy, and is blocked.</description>
+    <label>Level</label>
+    <formula>IF(ISBLANK(Parent_Location__c), 1,
+IF(ISBLANK(Parent_Location__r.Parent_Location__c), 2,
+IF(ISBLANK(Parent_Location__r.Parent_Location__r.Parent_Location__c), 3, 4)))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <precision>18</precision>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+</CustomField>
