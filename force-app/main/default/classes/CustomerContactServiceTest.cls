@@ -371,15 +371,19 @@ private class CustomerContactServiceTest {
 
   @IsTest
   static void contactsOfOtherAccountsAreNotChecked() {
-    Account other = new Account(Name = 'Not a customer');
-    Database.insert(other, AccessLevel.SYSTEM_MODE);
+    Account other = FieldOpsTestData.createOtherAccount('Not a customer');
+
+    Database.SaveResult result;
 
     Test.startTest();
-    Database.SaveResult result = Database.insert(
-      new Contact(AccountId = other.Id, LastName = 'Anyone'),
-      false,
-      AccessLevel.SYSTEM_MODE
-    );
+    // runAs separates this save from the user created above (mixed DML rule).
+    System.runAs(new User(Id = UserInfo.getUserId())) {
+      result = Database.insert(
+        new Contact(AccountId = other.Id, LastName = 'Anyone'),
+        false,
+        AccessLevel.SYSTEM_MODE
+      );
+    }
     Test.stopTest();
 
     Assert.isTrue(result.isSuccess(), saveError(result));
