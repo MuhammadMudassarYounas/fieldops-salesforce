@@ -89,13 +89,18 @@ public with sharing class CustomerContactService {
       .keySet();
   }
 
-  /** Contacts that became the active primary contact of a customer in this save, by account. */
+  /**
+   * Contacts that became the active primary contact of a customer in this save, by account.
+   * A contact is rejected when the same save already holds another primary contact of that
+   * customer, whether that one is new or was primary before.
+   */
   private static Map<Id, Contact> findPromoted(
     List<Contact> contacts,
     Map<Id, Contact> oldById,
     Set<Id> customerIds
   ) {
-    Map<Id, Contact> promotedByAccount = new Map<Id, Contact>();
+    List<Contact> newPrimaries = new List<Contact>();
+    Set<Id> accountsKeepingPrimary = new Set<Id>();
     for (Contact contact : contacts) {
       if (
         !customerIds.contains(contact.AccountId) || !isActivePrimary(contact)
@@ -108,9 +113,18 @@ public with sharing class CustomerContactService {
         isActivePrimary(previous) &&
         previous.AccountId == contact.AccountId;
       if (wasPrimaryHere) {
-        continue;
+        accountsKeepingPrimary.add(contact.AccountId);
+      } else {
+        newPrimaries.add(contact);
       }
-      if (promotedByAccount.containsKey(contact.AccountId)) {
+    }
+
+    Map<Id, Contact> promotedByAccount = new Map<Id, Contact>();
+    for (Contact contact : newPrimaries) {
+      if (
+        accountsKeepingPrimary.contains(contact.AccountId) ||
+        promotedByAccount.containsKey(contact.AccountId)
+      ) {
         contact.addError(System.Label.FO360_Error_One_Primary_Per_Save);
       } else {
         promotedByAccount.put(contact.AccountId, contact);

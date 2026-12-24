@@ -149,6 +149,85 @@ private class CustomerContactServiceTest {
   }
 
   @IsTest
+  static void newPrimarySavedWithTheCurrentPrimaryIsBlocked() {
+    Account customer = FieldOpsTestData.createCustomer('Al Noor Towers LLC');
+    Contact current = FieldOpsTestData.newContact(
+      customer.Id,
+      'Current',
+      'Primary;Billing'
+    );
+    Contact other = FieldOpsTestData.newContact(
+      customer.Id,
+      'Other',
+      'Site Contact'
+    );
+    Database.insert(
+      new List<Contact>{ current, other },
+      AccessLevel.SYSTEM_MODE
+    );
+    current.Title = 'Facility Manager';
+    other.Contact_Roles__c = 'Primary;Site Contact';
+
+    Test.startTest();
+    List<Database.SaveResult> currentFirst = Database.update(
+      new List<Contact>{ current, other },
+      false,
+      AccessLevel.SYSTEM_MODE
+    );
+    List<Database.SaveResult> currentLast = Database.update(
+      new List<Contact>{ other, current },
+      false,
+      AccessLevel.SYSTEM_MODE
+    );
+    Test.stopTest();
+
+    Assert.isTrue(currentFirst[0].isSuccess(), saveError(currentFirst[0]));
+    Assert.areEqual(
+      System.Label.FO360_Error_One_Primary_Per_Save,
+      saveError(currentFirst[1])
+    );
+    Assert.areEqual(
+      System.Label.FO360_Error_One_Primary_Per_Save,
+      saveError(currentLast[0]),
+      'The order of the records must not matter'
+    );
+    Assert.isTrue(currentLast[1].isSuccess(), saveError(currentLast[1]));
+    Assert.areEqual('Primary;Billing', reload(current.Id).Contact_Roles__c);
+    Assert.areEqual('Site Contact', reload(other.Id).Contact_Roles__c);
+  }
+
+  @IsTest
+  static void primaryCanBeSwappedInOneSave() {
+    Account customer = FieldOpsTestData.createCustomer('Al Noor Towers LLC');
+    Contact current = FieldOpsTestData.newContact(
+      customer.Id,
+      'Current',
+      'Primary;Billing'
+    );
+    Contact other = FieldOpsTestData.newContact(
+      customer.Id,
+      'Other',
+      'Site Contact'
+    );
+    Database.insert(
+      new List<Contact>{ current, other },
+      AccessLevel.SYSTEM_MODE
+    );
+
+    Test.startTest();
+    current.Contact_Roles__c = 'Billing';
+    other.Contact_Roles__c = 'Primary;Site Contact';
+    Database.update(
+      new List<Contact>{ current, other },
+      AccessLevel.SYSTEM_MODE
+    );
+    Test.stopTest();
+
+    Assert.areEqual('Billing', reload(current.Id).Contact_Roles__c);
+    Assert.areEqual('Primary;Site Contact', reload(other.Id).Contact_Roles__c);
+  }
+
+  @IsTest
   static void deactivatingPrimaryWhileOthersAreActiveIsBlocked() {
     Account customer = FieldOpsTestData.createCustomer('Al Noor Towers LLC');
     Contact primary = FieldOpsTestData.newContact(
