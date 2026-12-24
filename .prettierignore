@@ -9,3 +9,6 @@
 .vscode
 
 coverage/
+# @prettier/plugin-xml rewrites <flow>Name</flow> as code ("Name;"), which breaks the deploy.
+# Keep permission sets that grant flow access out of Prettier.
+force-app/main/default/permissionsets/FO360_Asset_Decommission.permissionset-meta.xml
