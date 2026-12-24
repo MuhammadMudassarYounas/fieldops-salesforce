@@ -32,6 +32,21 @@ public class FieldOpsTestData {
       .getRecordTypeId();
   }
 
+  /**
+   * Saves an account that is not a customer. It is created by a Standard User, who does not have the
+   * Customer record type, as a sales user in a client org would. Admins cannot be used: once the
+   * Customer record type is their only one, every account they create is a customer.
+   */
+  public static Account createOtherAccount(String name) {
+    User salesUser = newUser('Standard User', 'Sales User');
+    insert salesUser;
+    Account other = (Account) allowDuplicates(new Account(Name = name));
+    System.runAs(salesUser) {
+      Database.insert(other, AccessLevel.SYSTEM_MODE);
+    }
+    return other;
+  }
+
   /** A valid customer: Commercial, Active, United Arab Emirates. */
   public static Account newCustomer(String name) {
     return (Account) allowDuplicates(
@@ -92,20 +107,30 @@ public class FieldOpsTestData {
     ];
     Test.calculatePermissionSetGroup(accessGroup.Id);
 
+    User user = newUser(MINIMUM_ACCESS_PROFILE, permissionSetGroupName);
+    insert user;
+    insert new PermissionSetAssignment(
+      AssigneeId = user.Id,
+      PermissionSetGroupId = accessGroup.Id
+    );
+    return user;
+  }
+
+  private static User newUser(String profileName, String lastName) {
     uniqueCounter++;
     String unique =
       String.valueOf(Datetime.now().getTime()) +
       '.' +
       uniqueCounter;
-    User user = new User(
+    return new User(
       ProfileId = [
         SELECT Id
         FROM Profile
-        WHERE Name = :MINIMUM_ACCESS_PROFILE
+        WHERE Name = :profileName
         WITH SYSTEM_MODE
       ]
       .Id,
-      LastName = permissionSetGroupName,
+      LastName = lastName,
       Alias = 'fo' + String.valueOf(uniqueCounter).leftPad(4, '0'),
       Email = 'fo360.test@example.com',
       Username = 'fo360.' + unique + '@example.com.test',
@@ -114,11 +139,5 @@ public class FieldOpsTestData {
       EmailEncodingKey = 'UTF-8',
       LanguageLocaleKey = 'en_US'
     );
-    insert user;
-    insert new PermissionSetAssignment(
-      AssigneeId = user.Id,
-      PermissionSetGroupId = accessGroup.Id
-    );
-    return user;
   }
 }

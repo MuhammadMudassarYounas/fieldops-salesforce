@@ -75,12 +75,11 @@ private class CustomerValidationTest {
 
   @IsTest
   static void otherAccountsDoNotNeedCustomerFields() {
-    Database.SaveResult result = Database.insert(
-      new Account(Name = 'Not a customer'),
-      false,
-      AccessLevel.SYSTEM_MODE
+    Account other = FieldOpsTestData.createOtherAccount('Not a customer');
+    Assert.isNotNull(
+      other.Id,
+      'An account without customer fields is saved when it is not a customer'
     );
-    Assert.isTrue(result.isSuccess(), saveError(result));
   }
 
   @IsTest
