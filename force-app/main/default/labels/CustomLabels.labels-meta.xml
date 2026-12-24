@@ -35,7 +35,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription
-    >VR-PRO-003: location still has child locations</shortDescription>
+    >VR-PRO-005: location still has child locations</shortDescription>
         <value
     >This location has child locations. Move or delete them first.</value>
     </labels>

@@ -1,5 +1,5 @@
 /**
- * Tests the service location hierarchy (FR-PRO-004, VR-PRO-002, VR-PRO-003, AC-PRO-002, AC-PRO-003).
+ * Tests the service location hierarchy (FR-PRO-004, VR-PRO-002, VR-PRO-003, VR-PRO-005, AC-PRO-002, AC-PRO-003).
  */
 @IsTest
 private class ServiceLocationServiceTest {
