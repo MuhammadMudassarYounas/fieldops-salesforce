@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Requester__c</fullName>
+    <description
+  >FR-REQ-001.2 The customer contact who reported the problem. Must be an active Authorised Requester of the request's customer (VR-REQ-002).</description>
+    <inlineHelpText>Only authorised requesters are shown.</inlineHelpText>
+    <label>Requester</label>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>Contact.Is_Authorised_Requester__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <isOptional>true</isOptional>
+    </lookupFilter>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>Maintenance Requests</relationshipLabel>
+    <relationshipName>Maintenance_Requests</relationshipName>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

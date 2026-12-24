@@ -10,6 +10,9 @@
     <permissionSets>FO360_Cost_View</permissionSets>
     <permissionSets>FO360_Customer_Contract</permissionSets>
     <permissionSets>FO360_Customer_Manage</permissionSets>
+    <permissionSets>FO360_Operations_View_All</permissionSets>
+    <permissionSets>FO360_Request_Approve</permissionSets>
+    <permissionSets>FO360_Request_Manage</permissionSets>
     <permissionSets>FO360_SLA_View</permissionSets>
     <status>Updated</status>
 </PermissionSetGroup>

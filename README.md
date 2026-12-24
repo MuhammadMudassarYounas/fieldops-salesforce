@@ -63,11 +63,12 @@ In Flows, add the **FieldOps 360: Write Log** action to fault paths.
 
 ## Modules
 
-| Module     | Requirements             | Main components                                                                                                                                                                |
-| ---------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Customers  | FR-CUS-001 to FR-CUS-005 | Account record type `Customer`, customer and contact fields, `CustomerContactService` (one primary contact per customer), duplicate rule `FO360_Customer_Duplicate`            |
-| Properties | FR-PRO-001 to FR-PRO-004 | `Property__c`, `Service_Location__c` (three levels), `ServiceLocationService` (hierarchy rules), `propertyMap` Lightning component, permission `FO360_Move_Property_Customer`  |
-| Assets     | FR-AST-001 to FR-AST-004 | `Equipment__c` (asset number `AST-`, warranty status), `EquipmentService` (serial number unique per manufacturer), Decommission flow and permission `FO360_Decommission_Asset` |
+| Module     | Requirements             | Main components                                                                                                                                                                                                                                                          |
+| ---------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Customers  | FR-CUS-001 to FR-CUS-005 | Account record type `Customer`, customer and contact fields, `CustomerContactService` (one primary contact per customer), duplicate rule `FO360_Customer_Duplicate`                                                                                                      |
+| Properties | FR-PRO-001 to FR-PRO-004 | `Property__c`, `Service_Location__c` (three levels), `ServiceLocationService` (hierarchy rules), `propertyMap` Lightning component, permission `FO360_Move_Property_Customer`                                                                                            |
+| Assets     | FR-AST-001 to FR-AST-004 | `Equipment__c` (asset number `AST-`, warranty status), `EquipmentService` (serial number unique per manufacturer), Decommission flow and permission `FO360_Decommission_Asset`                                                                                           |
+| Requests   | FR-REQ-001 to FR-REQ-007 | `Maintenance_Request__c` (Private, `REQ-` number), `MaintenanceRequestService` (defaults, customer from property, status model), `requestActions` component and `MaintenanceRequestActions` (review, approve, reject, cancel), roles and sharing rules SR-001 and SR-004 |
 
 Test data for every module comes from `FieldOpsTestData`. It saves setup records in system mode and lets them past duplicate alerts, so tests check business rules, not the running user's access.
 

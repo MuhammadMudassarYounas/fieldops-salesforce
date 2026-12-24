@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Priority__c</fullName>
+    <description
+  >FR-REQ-004 Priority. Suggested from the asset's criticality. Critical needs FO360_Set_Critical_Priority; a change after approval needs a reason.</description>
+    <inlineHelpText
+  >Critical can be set only by coordinators and managers.</inlineHelpText>
+    <label>Priority</label>
+    <required>false</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>FO360_Priorities</valueSetName>
+    </valueSet>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+</CustomField>

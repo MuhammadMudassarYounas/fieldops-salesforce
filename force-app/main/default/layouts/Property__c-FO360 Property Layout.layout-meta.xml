@@ -141,6 +141,16 @@
         <fields>Service_Location__c</fields>
         <relatedList>Equipment__c.Property__c</relatedList>
     </relatedLists>
+    <relatedLists>
+        <fields>NAME</fields>
+        <fields>Subject__c</fields>
+        <fields>Category__c</fields>
+        <fields>Priority__c</fields>
+        <fields>Status__c</fields>
+        <fields>Received_At__c</fields>
+        <fields>Equipment__c</fields>
+        <relatedList>Maintenance_Request__c.Property__c</relatedList>
+    </relatedLists>
     <showEmailCheckbox>false</showEmailCheckbox>
     <showHighlightsPanel>false</showHighlightsPanel>
     <showInteractionLogPanel>false</showInteractionLogPanel>

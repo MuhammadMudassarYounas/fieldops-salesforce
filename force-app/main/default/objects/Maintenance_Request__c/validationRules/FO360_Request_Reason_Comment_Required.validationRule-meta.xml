@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FO360_Request_Reason_Comment_Required</fullName>
+    <active>true</active>
+    <description
+  >VR-REQ-005 The comment is required when the reason is Other.</description>
+    <errorConditionFormula
+  >ISPICKVAL(Reason__c, 'Other') &amp;&amp; ISBLANK(Reason_Comment__c)</errorConditionFormula>
+    <errorDisplayField>Reason_Comment__c</errorDisplayField>
+    <errorMessage>Describe the reason in the comment.</errorMessage>
+</ValidationRule>

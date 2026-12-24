@@ -1,4 +1,4 @@
-// FieldOps 360 — sample customers, contacts, properties, locations and equipment for demos and UAT in a
+// FieldOps 360 — sample customers, contacts, properties, locations, equipment and requests for demos and UAT in a
 // development org. Run with:  sf apex run --file scripts/apex/sample-data.apex --target-org fieldops
 // All companies and people are fictional; emails use example.com. Safe to run again: customers
 // that already exist (by name) are skipped.
@@ -644,3 +644,171 @@ for (List<Object> a : assetRows) {
 }
 insert newAssets;
 System.debug('Created ' + newAssets.size() + ' equipment records.');
+
+// ---------------------------------------------------------------- Maintenance requests
+// Requests that already exist on a property (by subject) are skipped. Each request starts as New and
+// is then moved through the status model as a coordinator would; the running administrator needs the
+// FO360 System Administrator group (scripts/apex/post-deploy.apex) for Approve and Reject.
+// property, subject, channel, category, sub-category, priority (null = from the asset), asset,
+// path of status changes ('' = stays New), reason for Reject or Cancel
+List<List<String>> requestRows = new List<List<String>>{
+  new List<String>{
+    'Al Noor Tower A',
+    'No cooling on floor 12',
+    'Phone',
+    'HVAC',
+    'No cooling',
+    null,
+    'Chiller 2',
+    'Under Review',
+    null
+  },
+  new List<String>{
+    'Al Noor Tower A',
+    'Passenger lift stuck at level 9',
+    'WhatsApp',
+    'Lift & escalator',
+    'Lift stuck',
+    'Critical',
+    'Passenger Lift 1',
+    'Under Review;Approved',
+    null
+  },
+  new List<String>{
+    'Al Noor Tower A',
+    'Water dripping in unit 1204',
+    'Email',
+    'Plumbing',
+    'Leak',
+    'Medium',
+    null,
+    '',
+    null
+  },
+  new List<String>{
+    'Al Noor Tower A',
+    'Fire alarm panel shows a fault',
+    'Phone',
+    'Fire & safety',
+    'Alarm fault',
+    'High',
+    null,
+    'Pending Information',
+    null
+  },
+  new List<String>{
+    'Gulf Horizon Corniche Hotel',
+    'Kitchen extract hood noisy',
+    'Email',
+    'HVAC',
+    'Noise',
+    null,
+    'Kitchen Extract Hood',
+    '',
+    null
+  },
+  new List<String>{
+    'Gulf Horizon Corniche Hotel',
+    'Pool pump leaking',
+    'Phone',
+    'Plumbing',
+    'Leak',
+    'Low',
+    'Pool Circulation Pump',
+    'Under Review;Approved',
+    null
+  },
+  new List<String>{
+    'Gulf Horizon Corniche Hotel',
+    'Same leak reported again by night manager',
+    'Phone',
+    'Plumbing',
+    'Leak',
+    'Low',
+    null,
+    'Rejected',
+    'Duplicate'
+  }
+};
+
+Map<String, Property__c> requestProperties = new Map<String, Property__c>();
+for (Property__c p : [
+  SELECT
+    Id,
+    Name,
+    Customer__c,
+    (SELECT Subject__c FROM Maintenance_Requests__r),
+    (SELECT Id, Name FROM Equipment__r)
+  FROM Property__c
+]) {
+  requestProperties.put(p.Name, p);
+}
+Map<Id, Id> requesterByCustomer = new Map<Id, Id>();
+for (Contact c : [
+  SELECT Id, AccountId
+  FROM Contact
+  WHERE Is_Authorised_Requester__c = TRUE
+  ORDER BY CreatedDate
+]) {
+  if (!requesterByCustomer.containsKey(c.AccountId)) {
+    requesterByCustomer.put(c.AccountId, c.Id);
+  }
+}
+
+List<Maintenance_Request__c> newRequests = new List<Maintenance_Request__c>();
+List<List<String>> newRequestRows = new List<List<String>>();
+for (List<String> r : requestRows) {
+  Property__c prop = requestProperties.get(r[0]);
+  if (prop == null || !requesterByCustomer.containsKey(prop.Customer__c)) {
+    continue;
+  }
+  Boolean exists = false;
+  for (Maintenance_Request__c existing : prop.Maintenance_Requests__r) {
+    exists = exists || existing.Subject__c == r[1];
+  }
+  if (exists) {
+    continue;
+  }
+  Id assetId;
+  for (Equipment__c asset : prop.Equipment__r) {
+    if (asset.Name == r[6]) {
+      assetId = asset.Id;
+    }
+  }
+  newRequests.add(
+    new Maintenance_Request__c(
+      Property__c = prop.Id,
+      Equipment__c = assetId,
+      Requester__c = requesterByCustomer.get(prop.Customer__c),
+      Subject__c = r[1],
+      Description__c = r[1] + '. Reported by the customer.',
+      Channel__c = r[2],
+      Category__c = r[3],
+      Sub_Category__c = r[4],
+      Priority__c = r[5],
+      Received_At__c = Datetime.now().addHours(-newRequests.size() - 1)
+    )
+  );
+  newRequestRows.add(r);
+}
+insert newRequests;
+
+// Status is read-only for users, so the status changes are saved in system mode. The trigger and the
+// validation rules still check the status model, the permission and the reason.
+for (Integer i = 0; i < newRequests.size(); i++) {
+  List<String> r = newRequestRows[i];
+  if (String.isBlank(r[7])) {
+    continue;
+  }
+  for (String status : r[7].split(';')) {
+    Maintenance_Request__c change = new Maintenance_Request__c(
+      Id = newRequests[i].Id,
+      Status__c = status
+    );
+    if (status == 'Rejected' || status == 'Cancelled') {
+      change.Reason__c = r[8];
+    }
+    Database.update(change, AccessLevel.SYSTEM_MODE);
+  }
+}
+System.debug('Created ' + newRequests.size() + ' maintenance requests.');

@@ -2,7 +2,8 @@
 // "FO360 Platform User" profile from scripts/org-setup. Run with:
 //   sf apex run --file scripts/apex/create-test-users.apex --target-org fieldops
 // Safe to run again: existing users are reused and only missing group assignments are added.
-// Users get the "FO360 Platform User" profile (no data access) plus one FO360 permission set group.
+// Users get the "FO360 Platform User" profile (no data access), one FO360 permission set group and
+// the FO360 role of the same name, which the sharing rules use (FO360-SEC-001 record access).
 
 Map<String, List<String>> personas = new Map<String, List<String>>{
   'FO360_Operations_Manager' => new List<String>{
@@ -97,6 +98,34 @@ for (User u : toCreate) {
   existing.put(u.Username, u);
 }
 
+// Each user gets the FieldOps 360 role named like their group. Existing users are updated too.
+Map<String, Id> roleIds = new Map<String, Id>();
+for (UserRole r : [
+  SELECT Id, DeveloperName
+  FROM UserRole
+  WHERE DeveloperName IN :personas.keySet()
+]) {
+  roleIds.put(r.DeveloperName, r.Id);
+}
+List<User> roleChanges = new List<User>();
+for (User u : [
+  SELECT Id, Username, UserRoleId
+  FROM User
+  WHERE Username IN :usernameByGroup.values()
+]) {
+  for (String groupName : personas.keySet()) {
+    Id roleId = roleIds.get(groupName);
+    if (
+      usernameByGroup.get(groupName) == u.Username &&
+      roleId != null &&
+      u.UserRoleId != roleId
+    ) {
+      roleChanges.add(new User(Id = u.Id, UserRoleId = roleId));
+    }
+  }
+}
+update roleChanges;
+
 Set<String> assigned = new Set<String>();
 for (PermissionSetAssignment a : [
   SELECT AssigneeId, PermissionSetGroupId
@@ -125,7 +154,9 @@ System.debug(
     toCreate.size() +
     ' users, added ' +
     assignments.size() +
-    ' group assignments.'
+    ' group assignments and ' +
+    roleChanges.size() +
+    ' roles.'
 );
 for (String groupName : personas.keySet()) {
   System.debug(

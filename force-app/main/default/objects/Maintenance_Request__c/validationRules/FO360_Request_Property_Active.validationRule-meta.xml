@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FO360_Request_Property_Active</fullName>
+    <active>true</active>
+    <description
+  >VR-REQ-001 (BR-PR-002, FR-CUS-005.2) The property must be active and belong to an active customer, when the request is created or moved.</description>
+    <errorConditionFormula
+  >(ISNEW() || ISCHANGED(Property__c)) &amp;&amp; (ISBLANK(Property__c) || TEXT(Property__r.Status__c) &lt;&gt; 'Active' || TEXT(Property__r.Customer__r.Customer_Status__c) &lt;&gt; 'Active')</errorConditionFormula>
+    <errorDisplayField>Property__c</errorDisplayField>
+    <errorMessage
+  >Choose an active property of an active customer.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FO360_Request_Requester_Authorised</fullName>
+    <active>true</active>
+    <description
+  >VR-REQ-002 (BR-PR-003) The requester must be an active Authorised Requester of the request's customer.</description>
+    <errorConditionFormula
+  >(ISNEW() || ISCHANGED(Requester__c) || ISCHANGED(Customer__c)) &amp;&amp; (Requester__r.AccountId &lt;&gt; Customer__c || NOT(Requester__r.Is_Authorised_Requester__c))</errorConditionFormula>
+    <errorDisplayField>Requester__c</errorDisplayField>
+    <errorMessage
+  >This contact isn't authorised to raise requests for this customer.</errorMessage>
+</ValidationRule>

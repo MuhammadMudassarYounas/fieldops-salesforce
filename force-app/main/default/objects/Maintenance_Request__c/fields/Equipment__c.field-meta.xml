@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Equipment__c</fullName>
+    <description
+  >FR-REQ-001.3 Optional asset. Must be in the property (VR-REQ-008) and not decommissioned (VR-AST-004). Its criticality suggests the priority (FR-REQ-004.1).</description>
+    <inlineHelpText>Decommissioned assets are not shown.</inlineHelpText>
+    <label>Asset</label>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>Equipment__c.Status__c</field>
+            <operation>notEqual</operation>
+            <value>Decommissioned</value>
+        </filterItems>
+        <isOptional>true</isOptional>
+    </lookupFilter>
+    <referenceTo>Equipment__c</referenceTo>
+    <relationshipLabel>Maintenance Requests</relationshipLabel>
+    <relationshipName>Maintenance_Requests</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

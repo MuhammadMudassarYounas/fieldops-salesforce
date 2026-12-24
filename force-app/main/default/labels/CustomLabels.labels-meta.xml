@@ -59,4 +59,41 @@
         <value
     >Another asset from this manufacturer already has this serial number.</value>
     </labels>
+    <labels>
+        <fullName>FO360_Error_Request_Transition</fullName>
+        <categories>FieldOps 360</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription
+    >REQ status model: transition not allowed</shortDescription>
+        <value>A request can't move from {0} to {1}.</value>
+    </labels>
+    <labels>
+        <fullName>FO360_Error_Request_Approve_Permission</fullName>
+        <categories>FieldOps 360</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription
+    >FR-REQ-006: approve, reject or cancel needs FO360_Approve_Request</shortDescription>
+        <value
+    >Only coordinators and managers can approve, reject or cancel a request.</value>
+    </labels>
+    <labels>
+        <fullName>FO360_Error_Request_Action_Not_Allowed</fullName>
+        <categories>FieldOps 360</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>FR-REQ-006.1: action not available</shortDescription>
+        <value
+    >This action isn't available for this request. Refresh the page and try again.</value>
+    </labels>
+    <labels>
+        <fullName>FO360_Error_Request_No_Delete</fullName>
+        <categories>FieldOps 360</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SP-005: requests are never deleted</shortDescription>
+        <value
+    >Maintenance requests can't be deleted. Cancel the request instead.</value>
+    </labels>
 </CustomLabels>

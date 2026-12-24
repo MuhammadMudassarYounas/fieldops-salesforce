@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FO360_Request_Asset_Not_Decommissioned</fullName>
+    <active>true</active>
+    <description
+  >VR-AST-004 A decommissioned asset cannot be chosen on a new request.</description>
+    <errorConditionFormula
+  >(ISNEW() || ISCHANGED(Equipment__c)) &amp;&amp; ISPICKVAL(Equipment__r.Status__c, 'Decommissioned')</errorConditionFormula>
+    <errorDisplayField>Equipment__c</errorDisplayField>
+    <errorMessage
+  >This asset is decommissioned and can't be used on new jobs.</errorMessage>
+</ValidationRule>

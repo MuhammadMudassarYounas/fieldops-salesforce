@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FO360_Request_Closed_Final</fullName>
+    <active>true</active>
+    <description
+  >VR-REQ-007 Closed, Rejected and Cancelled requests cannot be changed.</description>
+    <errorConditionFormula
+  >NOT(ISNEW()) &amp;&amp; CASE(TEXT(PRIORVALUE(Status__c)), 'Closed', 1, 'Rejected', 1, 'Cancelled', 1, 0) = 1</errorConditionFormula>
+    <errorMessage>This request is closed and can't be changed.</errorMessage>
+</ValidationRule>

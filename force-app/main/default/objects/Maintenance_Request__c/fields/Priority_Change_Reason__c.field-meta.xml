@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Priority_Change_Reason__c</fullName>
+    <description
+  >FR-REQ-004.3 Why the priority changed after approval.</description>
+    <inlineHelpText
+  >Required when you change the priority of an approved request.</inlineHelpText>
+    <label>Priority Change Reason</label>
+    <externalId>false</externalId>
+    <length>255</length>
+    <required>false</required>
+    <unique>false</unique>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+</CustomField>

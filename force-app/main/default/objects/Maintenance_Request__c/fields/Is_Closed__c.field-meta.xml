@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Closed__c</fullName>
+    <description
+  >KPI-002 True for the terminal statuses Closed, Rejected and Cancelled.</description>
+    <label>Is Closed</label>
+    <formula
+  >CASE(Status__c, 'Closed', 1, 'Rejected', 1, 'Cancelled', 1, 0) = 1</formula>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

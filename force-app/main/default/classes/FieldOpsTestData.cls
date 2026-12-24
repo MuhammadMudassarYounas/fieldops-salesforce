@@ -11,6 +11,7 @@ public class FieldOpsTestData {
   public static final String GROUP_FIELD_TECHNICIAN = 'FO360_Field_Technician';
   public static final String GROUP_VENDOR_MANAGER = 'FO360_Vendor_Manager';
   public static final String GROUP_FINANCE_MANAGER = 'FO360_Finance_Manager';
+  public static final String GROUP_SYSTEM_ADMINISTRATOR = 'FO360_System_Administrator';
 
   private static final String MINIMUM_ACCESS_PROFILE = 'Minimum Access - Salesforce';
   private static Integer uniqueCounter = 0;
@@ -94,6 +95,17 @@ public class FieldOpsTestData {
     return customer;
   }
 
+  /** An active contact with the Authorised Requester role (FR-CUS-002.3), so it can raise requests. */
+  public static Contact createRequester(Id customerId, String lastName) {
+    Contact requester = newContact(
+      customerId,
+      lastName,
+      'Authorised Requester'
+    );
+    Database.insert(requester, AccessLevel.SYSTEM_MODE);
+    return requester;
+  }
+
   /** A valid active property of the customer, in Dubai South. */
   public static Property__c newProperty(Id customerId, String name) {
     return new Property__c(
@@ -159,9 +171,41 @@ public class FieldOpsTestData {
     return asset;
   }
 
+  /** A valid New request reported by phone: HVAC, Medium priority. */
+  public static Maintenance_Request__c newRequest(
+    Id propertyId,
+    Id requesterId,
+    String subject
+  ) {
+    return new Maintenance_Request__c(
+      Subject__c = subject,
+      Description__c = subject + ', reported by phone.',
+      Property__c = propertyId,
+      Requester__c = requesterId,
+      Channel__c = 'Phone',
+      Category__c = 'HVAC',
+      Priority__c = 'Medium'
+    );
+  }
+
+  public static Maintenance_Request__c createRequest(
+    Id propertyId,
+    Id requesterId,
+    String subject
+  ) {
+    Maintenance_Request__c request = newRequest(
+      propertyId,
+      requesterId,
+      subject
+    );
+    Database.insert(request, AccessLevel.SYSTEM_MODE);
+    return request;
+  }
+
   /**
    * Creates a user on the Minimum Access profile with one FieldOps 360 permission set group, so the
-   * user's access comes only from FieldOps 360. Call outside System.runAs blocks that do data DML.
+   * user's access comes only from FieldOps 360, and the FieldOps 360 role of the same name. Call outside
+   * System.runAs blocks that do data DML.
    */
   public static User createUser(String permissionSetGroupName) {
     PermissionSetGroup accessGroup = [
@@ -173,12 +217,53 @@ public class FieldOpsTestData {
     Test.calculatePermissionSetGroup(accessGroup.Id);
 
     User user = newUser(MINIMUM_ACCESS_PROFILE, permissionSetGroupName);
+    user.UserRoleId = roleIdOf(permissionSetGroupName);
     insert user;
     insert new PermissionSetAssignment(
       AssigneeId = user.Id,
       PermissionSetGroupId = accessGroup.Id
     );
     return user;
+  }
+
+  /**
+   * Creates a Minimum Access user with only the named permission sets, for tests of one capability
+   * without the rest of a persona (for example editing requests without FO360_Approve_Request).
+   * Call outside System.runAs blocks that do data DML.
+   */
+  public static User createUserWithPermissionSets(
+    String lastName,
+    List<String> permissionSetNames
+  ) {
+    User user = newUser(MINIMUM_ACCESS_PROFILE, lastName);
+    insert user;
+    List<PermissionSetAssignment> assignments = new List<PermissionSetAssignment>();
+    for (PermissionSet permissionSet : [
+      SELECT Id
+      FROM PermissionSet
+      WHERE Name IN :permissionSetNames
+      WITH SYSTEM_MODE
+    ]) {
+      assignments.add(
+        new PermissionSetAssignment(
+          AssigneeId = user.Id,
+          PermissionSetId = permissionSet.Id
+        )
+      );
+    }
+    insert assignments;
+    return user;
+  }
+
+  /** The FieldOps 360 role with the same name as the access group, if there is one (FO360-SEC-001). */
+  private static Id roleIdOf(String permissionSetGroupName) {
+    List<UserRole> roles = [
+      SELECT Id
+      FROM UserRole
+      WHERE DeveloperName = :permissionSetGroupName
+      WITH SYSTEM_MODE
+    ];
+    return roles.isEmpty() ? null : roles[0].Id;
   }
 
   private static User newUser(String profileName, String lastName) {

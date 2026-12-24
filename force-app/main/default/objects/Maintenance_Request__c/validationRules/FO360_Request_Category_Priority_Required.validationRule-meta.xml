@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FO360_Request_Category_Priority_Required</fullName>
+    <active>true</active>
+    <description
+  >VR-REQ-003 (BR-PR-004) Category and priority are required.</description>
+    <errorConditionFormula
+  >ISBLANK(TEXT(Category__c)) || ISBLANK(TEXT(Priority__c))</errorConditionFormula>
+    <errorMessage>Choose a category and a priority.</errorMessage>
+</ValidationRule>

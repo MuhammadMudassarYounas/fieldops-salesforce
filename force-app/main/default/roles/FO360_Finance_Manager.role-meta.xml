@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Role xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>UR-007.</description>
+    <mayForecastManagerShare>false</mayForecastManagerShare>
+    <name>FO360 Finance Manager</name>
+    <parentRole>FO360_Business_Owner</parentRole>
+</Role>
