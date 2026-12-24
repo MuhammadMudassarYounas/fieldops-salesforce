@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FO360_Contact_Email_Required</fullName>
+    <active>true</active>
+    <description
+  >FR-CUS-002.1 Customer contacts need an email address for notifications. Format is checked by the Email field type (VR-CUS-002).</description>
+    <errorConditionFormula
+  >Account.RecordType.DeveloperName = 'Customer' &amp;&amp; ISBLANK(Email)</errorConditionFormula>
+    <errorDisplayField>Email</errorDisplayField>
+    <errorMessage
+  >Enter an email address. Customer contacts need one for notifications.</errorMessage>
+</ValidationRule>

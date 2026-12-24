@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>FO360_Error_Primary_Contact_Required</fullName>
+        <categories>FieldOps 360</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>VR-CUS-001 message</shortDescription>
+        <value
+    >This customer needs one active primary contact. Mark one contact as Primary.</value>
+    </labels>
+    <labels>
+        <fullName>FO360_Error_One_Primary_Per_Save</fullName>
+        <categories>FieldOps 360</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription
+    >VR-CUS-001: several contacts marked Primary in one save</shortDescription>
+        <value
+    >Only one contact per customer can be Primary. Mark one of these contacts as Primary, not several.</value>
+    </labels>
+    <labels>
+        <fullName>FO360_Error_Previous_Primary_Has_No_Role</fullName>
+        <categories>FieldOps 360</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription
+    >VR-CUS-001: old primary would have no role. {0} = name</shortDescription>
+        <value
+    >{0} is the current primary contact and has no other role. Give {0} another contact role, or make them inactive, then try again.</value>
+    </labels>
+</CustomLabels>

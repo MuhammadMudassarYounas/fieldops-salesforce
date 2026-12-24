@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+  >Read restricted financial fields: customer tax number now; work order costs when the Work Orders module is delivered. Source: FO360-SEC-001 field access.</description>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Account.Tax_Number__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>FO360 Cost View</label>
+</PermissionSet>

@@ -5,5 +5,7 @@
     <hasActivationRequired>false</hasActivationRequired>
     <label>FO360 Finance Manager</label>
     <permissionSets>FO360_Base</permissionSets>
+    <permissionSets>FO360_Cost_View</permissionSets>
+    <permissionSets>FO360_SLA_View</permissionSets>
     <status>Updated</status>
 </PermissionSetGroup>

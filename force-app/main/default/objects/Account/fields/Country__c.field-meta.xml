@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Country__c</fullName>
+    <description
+  >FR-CUS-001.1 Customer country. Values from the FO360 Countries global value set.</description>
+    <inlineHelpText>Drives the default currency and time zone.</inlineHelpText>
+    <label>Country</label>
+    <required>false</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>FO360_Countries</valueSetName>
+    </valueSet>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+</CustomField>

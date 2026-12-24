@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Authorised_Requester__c</fullName>
+    <description
+  >FR-CUS-002.3 True when the contact is active and has the Authorised Requester role. Used in lookup filters on maintenance requests.</description>
+    <inlineHelpText
+  >Only these contacts can be selected as the requester on a maintenance request.</inlineHelpText>
+    <label>Authorised Requester</label>
+    <formula
+  >INCLUDES(Contact_Roles__c, "Authorised Requester") &amp;&amp; Active__c</formula>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

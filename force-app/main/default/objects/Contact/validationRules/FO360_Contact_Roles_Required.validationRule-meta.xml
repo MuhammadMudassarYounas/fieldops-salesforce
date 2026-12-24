@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FO360_Contact_Roles_Required</fullName>
+    <active>true</active>
+    <description
+  >FR-CUS-002.2 Customer contacts need at least one contact role.</description>
+    <errorConditionFormula
+  >Account.RecordType.DeveloperName = 'Customer' &amp;&amp; ISBLANK(Contact_Roles__c)</errorConditionFormula>
+    <errorDisplayField>Contact_Roles__c</errorDisplayField>
+    <errorMessage>Select at least one contact role.</errorMessage>
+</ValidationRule>

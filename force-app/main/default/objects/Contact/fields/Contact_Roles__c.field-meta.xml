@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contact_Roles__c</fullName>
+    <description
+  >FR-CUS-002.2 What this contact may do for the customer. Each customer needs exactly one active Primary contact (VR-CUS-001).</description>
+    <inlineHelpText
+  >Primary: main contact. Authorised Requester: may raise maintenance requests. Site Contact: meets technicians on site. Billing: receives cost information.</inlineHelpText>
+    <label>Contact Roles</label>
+    <required>false</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Primary</fullName>
+                <default>false</default>
+                <label>Primary</label>
+            </value>
+            <value>
+                <fullName>Authorised Requester</fullName>
+                <default>false</default>
+                <label>Authorised Requester</label>
+            </value>
+            <value>
+                <fullName>Site Contact</fullName>
+                <default>false</default>
+                <label>Site Contact</label>
+            </value>
+            <value>
+                <fullName>Billing</fullName>
+                <default>false</default>
+                <label>Billing</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+    <trackHistory>true</trackHistory>
+    <type>MultiselectPicklist</type>
+</CustomField>

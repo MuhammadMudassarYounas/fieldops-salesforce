@@ -4,7 +4,11 @@
   >UR-001 System Administrator. Assign this one group per user; capability permission sets are added as modules are delivered. Source: FO360-SEC-001 personas.</description>
     <hasActivationRequired>false</hasActivationRequired>
     <label>FO360 System Administrator</label>
-    <permissionSets>FO360_Base</permissionSets>
     <permissionSets>FO360_Admin</permissionSets>
+    <permissionSets>FO360_Base</permissionSets>
+    <permissionSets>FO360_Cost_View</permissionSets>
+    <permissionSets>FO360_Customer_Contract</permissionSets>
+    <permissionSets>FO360_Customer_Manage</permissionSets>
+    <permissionSets>FO360_SLA_View</permissionSets>
     <status>Updated</status>
 </PermissionSetGroup>
