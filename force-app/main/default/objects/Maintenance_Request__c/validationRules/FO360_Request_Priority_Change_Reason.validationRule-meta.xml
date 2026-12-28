@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FO360_Request_Priority_Change_Reason</fullName>
+    <active>true</active>
+    <description
+  >FR-REQ-004.3 Changing the priority of an approved request needs a reason.</description>
+    <errorConditionFormula
+  >NOT(ISNEW()) &amp;&amp; ISCHANGED(Priority__c) &amp;&amp; (ISPICKVAL(Status__c, 'Approved') || ISPICKVAL(Status__c, 'In Progress')) &amp;&amp; (ISBLANK(Priority_Change_Reason__c) || NOT(ISCHANGED(Priority_Change_Reason__c)))</errorConditionFormula>
+    <errorDisplayField>Priority_Change_Reason__c</errorDisplayField>
+    <errorMessage
+  >Give a reason for changing the priority of an approved request.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+  >FR-REQ-004.2 Set or change a request priority to Critical.</description>
+    <isLicensed>false</isLicensed>
+    <label>FO360 Set Critical Priority</label>
+</CustomPermission>

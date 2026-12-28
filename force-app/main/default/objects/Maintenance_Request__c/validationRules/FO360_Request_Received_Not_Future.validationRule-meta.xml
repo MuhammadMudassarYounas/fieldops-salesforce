@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FO360_Request_Received_Not_Future</fullName>
+    <active>true</active>
+    <description>VR-REQ-009 Received at cannot be in the future.</description>
+    <errorConditionFormula>Received_At__c &gt; NOW()</errorConditionFormula>
+    <errorDisplayField>Received_At__c</errorDisplayField>
+    <errorMessage>Received date and time can't be in the future.</errorMessage>
+</ValidationRule>

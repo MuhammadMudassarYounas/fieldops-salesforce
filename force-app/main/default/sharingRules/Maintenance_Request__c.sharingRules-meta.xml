@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>FO360_SR_001_Coordinators</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description
+    >SR-001 Coordinators work every request (pending OQ-SEC-001).</description>
+        <label>FO360 SR-001 Coordinators</label>
+        <sharedTo>
+            <role>FO360_Service_Coordinator</role>
+        </sharedTo>
+        <sharedFrom>
+            <allInternalUsers />
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>FO360_SR_004_Finance</fullName>
+        <accessLevel>Read</accessLevel>
+        <description
+    >SR-004 Finance Managers read every request, for cost review in context.</description>
+        <label>FO360 SR-004 Finance</label>
+        <sharedTo>
+            <role>FO360_Finance_Manager</role>
+        </sharedTo>
+        <sharedFrom>
+            <allInternalUsers />
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

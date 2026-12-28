@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FO360_Request_Same_Property</fullName>
+    <active>true</active>
+    <description
+  >VR-REQ-008 The asset and the service location must belong to the selected property.</description>
+    <errorConditionFormula
+  >(NOT(ISBLANK(Equipment__c)) &amp;&amp; Equipment__r.Property__c &lt;&gt; Property__c) || (NOT(ISBLANK(Service_Location__c)) &amp;&amp; Service_Location__r.Property__c &lt;&gt; Property__c)</errorConditionFormula>
+    <errorMessage
+  >The asset and location must be in the selected property.</errorMessage>
+</ValidationRule>

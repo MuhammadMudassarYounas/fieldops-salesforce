@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Role xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+  >UR-002. Sees the records of coordinators, technicians and vendor managers.</description>
+    <mayForecastManagerShare>false</mayForecastManagerShare>
+    <name>FO360 Operations Manager</name>
+    <parentRole>FO360_Business_Owner</parentRole>
+</Role>

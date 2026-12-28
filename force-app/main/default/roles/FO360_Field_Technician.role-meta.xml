@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Role xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+  >UR-004. Bottom of the hierarchy: no access to other people's records through it.</description>
+    <mayForecastManagerShare>false</mayForecastManagerShare>
+    <name>FO360 Field Technician</name>
+    <parentRole>FO360_Service_Coordinator</parentRole>
+</Role>

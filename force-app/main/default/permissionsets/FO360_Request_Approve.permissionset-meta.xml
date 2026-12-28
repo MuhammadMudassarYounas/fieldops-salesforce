@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>FO360_Approve_Request</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>FO360_Set_Critical_Priority</name>
+    </customPermissions>
+    <description
+  >Approve, reject or cancel requests, and set Critical priority. Source: FO360-SEC-001 action permissions.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>FO360 Request Approve</label>
+</PermissionSet>

@@ -1,0 +1,66 @@
+<template>
+  <template lwc:if={hasActions}>
+    <lightning-card title="Request Actions" icon-name="standard:work_order">
+      <div class="slds-var-p-horizontal_medium">
+        <template lwc:if={errorMessage}>
+          <div
+            class="slds-text-color_error slds-var-m-bottom_small"
+            role="alert"
+            data-id="error"
+          >
+            {errorMessage}
+          </div>
+        </template>
+        <template lwc:if={pendingAction}>
+          <p class="slds-var-m-bottom_small" data-id="reason-title">
+            {pendingAction.label}: choose a reason.
+          </p>
+          <lightning-combobox
+            data-id="reason"
+            label="Reason"
+            options={reasons}
+            value={reason}
+            required
+            onchange={handleReasonChange}
+          ></lightning-combobox>
+          <lightning-textarea
+            data-id="comment"
+            label="Comment"
+            value={comment}
+            required={commentRequired}
+            onchange={handleCommentChange}
+          ></lightning-textarea>
+          <div class="slds-var-m-top_small">
+            <lightning-button
+              data-id="confirm"
+              label={pendingAction.label}
+              variant="destructive"
+              disabled={isWorking}
+              onclick={handleConfirm}
+            ></lightning-button>
+            <lightning-button
+              data-id="back"
+              class="slds-var-m-left_x-small"
+              label="Back"
+              disabled={isWorking}
+              onclick={handleBack}
+            ></lightning-button>
+          </div>
+        </template>
+        <template lwc:else>
+          <lightning-button-group>
+            <template for:each={actions} for:item="action">
+              <lightning-button
+                key={action.name}
+                data-name={action.name}
+                label={action.label}
+                disabled={isWorking}
+                onclick={handleAction}
+              ></lightning-button>
+            </template>
+          </lightning-button-group>
+        </template>
+      </div>
+    </lightning-card>
+  </template>
+</template>

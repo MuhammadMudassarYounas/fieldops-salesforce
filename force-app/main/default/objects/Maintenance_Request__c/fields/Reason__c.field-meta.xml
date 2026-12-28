@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason__c</fullName>
+    <description
+  >FR-REQ-007.1 Why the request was rejected or cancelled (VR-REQ-004).</description>
+    <inlineHelpText>Set by the Reject and Cancel buttons.</inlineHelpText>
+    <label>Reason</label>
+    <required>false</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Duplicate</fullName>
+                <default>false</default>
+                <label>Duplicate</label>
+            </value>
+            <value>
+                <fullName>Not covered by contract</fullName>
+                <default>false</default>
+                <label>Not covered by contract</label>
+            </value>
+            <value>
+                <fullName>Customer not authorised</fullName>
+                <default>false</default>
+                <label>Customer not authorised</label>
+            </value>
+            <value>
+                <fullName>Insufficient information</fullName>
+                <default>false</default>
+                <label>Insufficient information</label>
+            </value>
+            <value>
+                <fullName>Withdrawn by customer</fullName>
+                <default>false</default>
+                <label>Withdrawn by customer</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+</CustomField>

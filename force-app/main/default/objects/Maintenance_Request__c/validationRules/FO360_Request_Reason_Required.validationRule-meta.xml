@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FO360_Request_Reason_Required</fullName>
+    <active>true</active>
+    <description
+  >VR-REQ-004 (BR-PR-005) A reason is required for Rejected and Cancelled.</description>
+    <errorConditionFormula
+  >(ISPICKVAL(Status__c, 'Rejected') || ISPICKVAL(Status__c, 'Cancelled')) &amp;&amp; ISBLANK(TEXT(Reason__c))</errorConditionFormula>
+    <errorDisplayField>Reason__c</errorDisplayField>
+    <errorMessage
+  >A reason is required. Choose why the request is being rejected or cancelled.</errorMessage>
+</ValidationRule>

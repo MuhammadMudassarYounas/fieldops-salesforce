@@ -138,6 +138,15 @@
     <relatedLists>
         <relatedList>RelatedEntityHistoryList</relatedList>
     </relatedLists>
+    <relatedLists>
+        <fields>NAME</fields>
+        <fields>Subject__c</fields>
+        <fields>Category__c</fields>
+        <fields>Priority__c</fields>
+        <fields>Status__c</fields>
+        <fields>Received_At__c</fields>
+        <relatedList>Maintenance_Request__c.Equipment__c</relatedList>
+    </relatedLists>
     <showEmailCheckbox>false</showEmailCheckbox>
     <showHighlightsPanel>false</showHighlightsPanel>
     <showInteractionLogPanel>false</showInteractionLogPanel>
